@@ -1,0 +1,196 @@
+/* {[The file is published on the basis of YetiForce Public License 7.0 that can be found in the following directory: licenses/LicenseEN.txt or yetiforce.com]} */
+
+.paginationDiv {
+	.listViewBasicAction.dropdown-menu {
+		width: 35%;
+	}
+}
+
+.paginationDiv .pageInfo {
+	border: 1px solid var(--colorBroder);
+	color: var(--colorPrimary);
+	float: right;
+	margin-left: 5px;
+	margin-bottom: 0;
+	list-style: none;
+	padding: 8px 5px;
+}
+
+.paginationDiv .pageNumbersText {
+	white-space: nowrap;
+}
+
+.pageNumber.active.disabled a {
+	background-color: var(--colorPrimary);
+	border-color: var(--colorPrimary);
+	color: #fff;
+}
+
+.listViewEntries .listViewEntriesCheckBox,
+.listViewEntriesTable .entryCheckBox {
+	margin: 0;
+	vertical-align: middle;
+	width: 16px;
+	height: 16px;
+}
+
+.listViewTopMenuDiv {
+	.listViewActionsDiv {
+		> [class*="col"] > * {
+			@extend .mb-2;
+		}
+
+		> [class*="col"] > .btn-group {
+			@extend .d-inline-block;
+			@extend .align-baseline;
+		}
+
+		.paginationDiv .pagination {
+			@extend .mb-0;
+		}
+	}
+}
+
+.customFilterMainSpan .select2-container {
+	width: 100% !important;
+}
+
+@include media-breakpoint-up(lg) {
+	.customFilterMainSpan {
+		max-width: 400px;
+	}
+}
+
+.o-filter-actions {
+	display: none;
+}
+
+.select2-results__option--highlighted {
+	.o-filter-actions {
+		display: block !important;
+	}
+}
+
+.listViewAll .leftRecordActions {
+	border-left: 3px solid var(--colorPrimary);
+}
+
+//USERS
+.c-list__user-img {
+	width: auto;
+	height: calculate-rem(40px);
+}
+
+.table-bordered {
+	border-radius: 1px;
+}
+
+.equalSplit td {
+	&:nth-child(odd) {
+		width: 20%;
+	}
+
+	&:nth-child(even) {
+		width: 30%;
+	}
+}
+
+td.fieldValue {
+	input,
+	.input-group {
+		margin-bottom: 0;
+	}
+}
+
+.listViewHeaders a {
+	color: #444;
+}
+
+.listViewEntriesDiv {
+	position: relative;
+
+	td {
+		overflow: visible;
+		position: relative;
+	}
+}
+
+.activityEntries .summaryViewEntries a {
+	color: inherit !important;
+}
+
+.listViewEntriesTable {
+	.listViewEntries {
+		.unreviewed .badge {
+			margin-left: 4px;
+		}
+
+		.c-badge__icon {
+			padding: 2px;
+			text-align: center;
+			vertical-align: middle;
+		}
+	}
+
+	td.listViewEntryValue {
+		vertical-align: middle;
+		cursor: pointer;
+		overflow: visible;
+		padding: 5px;
+	}
+}
+
+.listViewEntries td {
+	&:not(.listButtons) {
+		vertical-align: middle;
+		cursor: pointer;
+		overflow: visible;
+		padding: 5px;
+	}
+}
+
+.listViewEntriesTable td.listViewEntryValue:hover .actionImages,
+.listViewEntries td:hover .actionImages,
+.listViewEntriesTable td.listViewEntryValue:hover .actions,
+.listViewEntries td:hover .actions {
+	opacity: 1;
+
+	/*for IE*/
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+}
+
+#selectAllMsgDiv,
+#deSelectAllMsgDiv {
+	display: none;
+	background-color: var(--backgroundAlertActive);
+	color: var(--colorAlertActive);
+	text-align: center;
+	font-size: var(--fontSize);
+	padding: 8px;
+	margin-bottom: 12px;
+
+	& a {
+		color: var(--colorAlertActive);
+	}
+
+	div {
+		width: 100%;
+		top: 0;
+		left: 0;
+	}
+}
+
+// scrollbar outside the table area
+.listViewContentDiv.ps.ps--active-x {
+	margin-top: -10px !important;
+}
+.listViewContentDiv.ps.ps--active-x .listViewEntriesDiv {
+	padding-top: 10px !important;
+	padding-bottom: 10px !important;
+}
+
+// padding for related list when horizontal scrollbar is not visible
+.RelatedList.relatedContainer .listViewEntriesDiv:not(:has(.os-scrollbar-horizontal.os-scrollbar-unusable)) {
+	padding-bottom: 6px !important;
+}

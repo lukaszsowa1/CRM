@@ -1,0 +1,144 @@
+/* {[The file is published on the basis of YetiForce Public License 7.0 that can be found in the following directory: licenses/LicenseEN.txt or yetiforce.com]} */
+html,
+body {
+	background: #f2f4f7;
+}
+
+.container {
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+}
+
+
+.logo {
+	text-align: center;
+	padding: 0;
+}
+.logo__img {
+	max-height: 110px;
+	max-width: 100%;
+}
+
+.login-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.login-area {
+	border-radius: 6px;
+	background: #fff;
+	box-sizing: border-box;
+	padding: 100px;
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
+
+@media only screen and (max-width: 480px) {
+	#loginDiv {
+		width: 100%;
+	}
+
+	.login-area {
+		padding:20px;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+}
+
+@media only screen and (min-width: 480px) {
+	.login-area {
+		max-width:100%;
+		width: 505px;
+		margin: 0 auto;
+	}
+}
+
+.forgotpass {
+	margin-top: 10px;
+}
+
+.login-text {
+	margin-top: 10px;
+}
+
+.logo {
+	margin: auto;
+	margin-bottom: 0px;
+	max-width: 100%;
+	display: block;
+}
+
+.fieldContainer {
+	width: 100%;
+	height: 100%;
+}
+
+.fieldContainer .form-group {
+	padding-bottom: 10px;
+}
+
+.fieldContainer span:not(.fas) {
+	color: #4a5364;
+	font-size: 24px;
+}
+
+.fieldContainer input {
+	background-color: #fff !important;
+	color: #4a5364 !important;
+}
+
+.fieldContainer button {
+	font-size: 35px;
+	color: #fff !important;
+	padding: 0;
+}
+
+@media (min-width: 768px) {
+	.visible-phone {
+		visibility: hidden;
+	}
+}
+
+@media (max-width: 767px) {
+	.visible-phone {
+		visibility: visible;
+	}
+}
+
+
+select.form-control {
+	padding-right: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.fontSizeIcon {
+	font-size: 60px !important;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none !important;
+	margin: 0 !important;
+}
+input[type='number'] {
+	-moz-appearance: textfield;
+}
+.lined {
+	text-align: center;
+	border-bottom: 1px solid rgba(5, 12, 26, 0.1);
+	line-height: 0.1em;
+	margin: 1.5rem 0 1.5rem;
+}
+.lined :first-child {
+	padding: 8px 10px;
+	background-color: #f0f0f0;
+}
+
+.z-4 {
+	z-index: 4;
+}

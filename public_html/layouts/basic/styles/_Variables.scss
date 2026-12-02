@@ -1,0 +1,162 @@
+/* {[The file is published on the basis of YetiForce Public License 7.0 that can be found in the following directory: licenses/LicenseEN.txt or yetiforce.com]} */
+@import "../../../libraries/sass-material-colors/sass/_sass-material-colors.scss";
+@import "../../../libraries/bootstrap/scss/_functions";
+@import "../../../libraries/bootstrap/scss/_mixins";
+
+:root {
+	// colors
+	--colorWhite: #ffffff;
+	--colorBlack: #000000;
+	--colorGray-50: #f9fafb;
+	--colorGray-100: #f2f4f7;
+	--colorGray-200: #e4e7ec;
+	--colorGray-300: #d0d5dd;
+	--colorGray-400: #98a2b3;
+	--colorGray-700: #344054;
+	--colorYeti: #01374d;
+	--colorYetiActive: #025d83;
+	--colorYellow: #fec84b;
+	// settings for colors
+	--colorTypography: var(--colorBlack);
+	--colorPrimary: var(--colorYeti);
+	--colorPrimaryFocus: rgba(1, 55, 77, 0.2);
+	--colorLink: var(--colorYeti);
+	--background: var(--colorWhite);
+	--borderColor: var(--colorGray-200);
+	--borderFieldsColor: var(--colorGray-300);
+	--navTabActiveColor: var(--colorGray-200);
+	--iconActiveColor: var(--colorYellow);
+	// settings for layout
+	--radiusDefault: 10px;
+	--fontSize: 14px;
+	--radiusFields: 6px;
+	--headerHeight: 64px;
+	--navbarWidth: 248px;
+	--footerHeight: 24px;
+	--navbarExpandWidth: 68px;
+	--heightFieldsSmall: 32px;
+	// alerts
+	--backgroundAlertSuccess: #ecfdf3;
+	--colorAlertSuccess: #05603a;
+	--backgroundAlertWarning: #fcf2e6;
+	--colorAlertWarning: #aa5b00;
+	--backgroundAlertError: #ffedef;
+	--colorAlertError: #d1293d;
+	--backgroundAlertActive: #ededfc;
+	--colorAlertActive: #5e5adb;
+	--backgroundAlertInfo: #ebf0fa;
+	--colorAlertInfo: #2264e5;
+	--backgroundAlertInactive: #e9edf5;
+	--colorAlertInactive: #5a6376;
+}
+
+//-------- override libraries' variables --------//
+// select2
+$s2bs-padding-small-vertical: 4px;
+$s2bs-padding-small-horizontal: 12px;
+$s2bs-border-radius-small: 6px;
+$s2bs-caret-width-base: 9;
+$s2bs-font-size-small: 14px;
+$s2bs-dropdown-header-font-size: 14px;
+$s2bs-input-height-small: 32px;
+
+//bootstrap
+$link-color: #0072da;
+$primary: #01374d;
+$success: #05603a;
+$danger: #d1293d;
+$warning: #aa5b00;
+$yeti: #01374d;
+$secondary: #5e666c;
+$blue: #0ba5ec;
+$navy: #0b4a6f;
+$yf-gray: #f3f3f3;
+$yf-dark-gray: #b3b3b3;
+$pagination-color: #01374d;
+$grid-breakpoints: (
+	xs: 0,
+	xsm: 400px,
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1300px,
+	xxxl: 1800px
+);
+
+$card-border-radius: 6px;
+$btn-border-radius-sm: 6px;
+$btn-border-radius-lg: 6px;
+$btn-border-radius: 6px;
+$btn-font-size: 14px;
+$btn-font-weight: 500;
+$btn-padding-y: 4px;
+$btn-padding-x: 12px;
+$btn-padding-y-sm: 4px;
+$btn-padding-x-sm: 12px;
+$input-font-size: 14px;
+$input-font-weight: 500;
+$input-font-size-sm: 14px;
+$input-height: 32px;
+$input-height-sm: 32px;
+$input-padding-y: 3px;
+$input-padding-x: 12px;
+$input-padding-y-sm: 3px;
+$input-padding-x-sm: 12px;
+$input-group-addon-bg: #fff;
+$input-group-addon-color: var(--colorPrimary);
+$input-border-radius-sm: 6px;
+$input-border-radius: 6px;
+$input-border-radius-lg: 6px;
+$custom-select-indicator-padding: 0;
+$pagination-padding-y: 6px;
+$pagination-padding-x: 12px;
+
+//flag-icons
+$flag-icons-path: "../../../libraries/flag-icons/flags/";
+$card-spacer-y: 8px;
+$card-spacer-x: 16px;
+$card-cap-color: var(--colorPrimary);
+$card-cap-bg: var(--colorGray-200);
+$card-border-color: var(--borderFieldsColor);
+$card-inner-border-radius: 6px;
+
+//-------- sizes --------//
+$h-footer: calculate-rem(32px);
+$h-user-info: calculate-rem(16px);
+$h-footer-limited: calculate-rem(16px);
+$h-footer-user-info: calc(#{$h-footer} + #{$h-user-info});
+$h-footer-user-info-mobile: $h-footer;
+$h-input-text: calculate-rem(24px);
+$h-modal-logo: calculate-rem(120px);
+$h-btn-sm: calculate-rem(32px);
+$border-radius: calculate-rem(10px);
+$h-header: calculate-rem(64px);
+$h-breadcrumb: calculate-rem(54px);
+$h-dashboard-tabs: calculate-rem(58px);
+$h-main-viewport: calc(100vh - (#{$h-footer} + #{$h-header}));
+$h-main-viewport-limited-footer: calc(100vh - (#{$h-footer-limited} + #{$h-header}));
+$h-register-panel: calculate-rem(32px);
+$h-edit-offset: calculate-rem(128px);
+
+$h-date-list: calculate-rem(95px);
+$h-filter-tabs: calculate-rem(43px);
+$p-bs4-button: 0.375rem 0.75rem;
+
+$font-size-small: 0.8rem;
+$font-size-header-button: calculate-rem(17px);
+
+//-------- colors --------//
+$bg-sub-menu: $navy;
+$color-indigo-dark: material-color("indigo", "600");
+$color-grey-light: material-color("grey", "300");
+
+//-------- related tabs --------//
+$bg-rtabs: #f1f1f1;
+$bg-rtabs-active: #404952;
+$border-color-rtabs: $bg-rtabs-active;
+$color-rtabs-active: #fff;
+
+//-------- progress bar --------//
+$progress-bg--active: material-color("deep-orange", "500");
+$progress-bg--inactive: material-color("blue-grey", "200");

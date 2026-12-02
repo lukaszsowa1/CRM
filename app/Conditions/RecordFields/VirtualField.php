@@ -1,0 +1,18 @@
+<?php
+/**
+ * Virtual condition record field file.
+ *
+ * @package UIType
+ *
+ * @copyright YetiForce S.A.
+ * @license   YetiForce Public License 7.0 (licenses/LicenseEN.txt or yetiforce.com)
+ * @author    Mariusz Krzaczkowski <m.krzaczkowski@yetiforce.com>
+ */
+namespace App\Conditions\RecordFields;
+
+/**
+ * Virtual condition record field class.
+ */
+class VirtualField extends BaseField
+{
+}

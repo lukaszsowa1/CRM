@@ -1,0 +1,8 @@
+{*<!-- {[The file is published on the basis of YetiForce Public License 7.0 that can be found in the following directory: licenses/LicenseEN.txt or yetiforce.com]} -->*}
+{strip}
+	<!-- tpl-Base-inventoryfields-EditViewTotalPrice -->
+	{assign var=VALUE value=$INVENTORY_MODEL->getEditValue($ITEM_DATA, $FIELD->getColumnName())}
+	<input name="inventory[{$ROW_NO}][{$FIELD->getColumnName()}]" type="hidden" value="{$VALUE|escape}" class="totalPrice" {if $FIELD->isReadOnly()}readonly="readonly" {/if} />
+	<span class="totalPriceText">{$VALUE|escape}</span>
+	<!-- /tpl-Base-inventoryfields-EditViewTotalPrice -->
+{/strip}

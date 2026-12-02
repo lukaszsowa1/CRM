@@ -1,0 +1,128 @@
+.yfm-VirtualDesk:before {
+	font-family: 'tabler-icons';
+	content: '\ecde';
+}
+.yfm-Home:before {
+	font-family: 'tabler-icons';
+	content: '\eac1';
+}
+.yfm-Calendar:before {
+	font-family: 'tabler-icons';
+	content: '\ea53';
+}
+.yfm-Documents:before {
+	font-family: 'tabler-icons';
+	content: '\eb96';
+}
+.yfm-CompaniesAndContact:before {
+	font-family: 'tabler-icons';
+	content: '\ec39';
+}
+.yfm-Leads:before {
+	font-family: 'tabler-icons';
+	content: '\ebf6';
+}
+.yfm-Accounts:before {
+	font-family: 'tabler-icons';
+	content: '\ebf2';
+}
+.yfm-Contacts:before {
+	font-family: 'tabler-icons';
+	content: '\f021';
+}
+.yfm-OSSMail:before {
+	font-family: 'tabler-icons';
+	content: '\eae4';
+}
+.yfm-Sales:before {
+	font-family: 'tabler-icons';
+	content: '\f38c';
+}
+.yfm-Database:before {
+	font-family: 'tabler-icons';
+	content: '\ea88';
+}
+.yfm-SSalesProcesses:before {
+	font-family: 'tabler-icons';
+	content: '\efe1';
+}
+.yfm-SQuoteEnquiries:before {
+	font-family: 'tabler-icons';
+	content: '\ea9c';
+}
+.yfm-SRequirementsCards:before {
+	font-family: 'tabler-icons';
+	content: '\eb67';
+}
+.yfm-SCalculations:before {
+	font-family: 'tabler-icons';
+	content: '\ede7';
+}
+.yfm-SQuotes:before {
+	font-family: 'tabler-icons';
+	content: '\eaa2';
+}
+.yfm-SSingleOrders:before {
+	font-family: 'tabler-icons';
+	content: '\ea9d';
+}
+
+.yfm-SRecurringOrders:before {
+	font-family: 'tabler-icons';
+	content: '\eded';
+}
+
+.yfm-SVendorEnquiries:before {
+	font-family: 'tabler-icons';
+	content: '\ede9';
+}
+
+.yfm-PriceBooks:before {
+	font-family: 'tabler-icons';
+	content: '\efe0';
+}
+
+.yfm-HumanResources:before {
+	font-family: 'tabler-icons';
+	content: '\ebf6';
+}
+
+.yfm-Campaigns:before {
+	font-family: 'tabler-icons';
+	content: '\eaef';
+}
+
+.yfm-Occurrences:before {
+	font-family: 'tabler-icons';
+	content: '\ea52';
+}
+
+.yfm-Project:before {
+	font-family: 'tabler-icons';
+	content: '\ea46';
+}
+
+.yfm-ProjectMilestone:before {
+	font-family: 'tabler-icons';
+	content: '\ebd3';
+}
+
+.yfm-ProjectTask:before {
+	font-family: 'tabler-icons';
+	content: '\eaa0';
+}
+
+.yfm-ReportTemplate:before{
+	font-family: 'tabler-icons';
+	content: "\eece";
+}
+
+.yfm-Support:before {
+	font-family: 'tabler-icons';
+	content: "\eabd";
+}
+
+.yfm-Bookkeeping:before {
+	font-family: 'tabler-icons';
+	content: "\eecd";
+}

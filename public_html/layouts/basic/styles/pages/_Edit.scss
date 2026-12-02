@@ -1,0 +1,132 @@
+.c-form__action-panel {
+	position: fixed;
+	bottom: var(--footerHeight);
+	background: var(--background);
+	left: calc(var(--navbarWidth) + 1px);
+	right: 0;
+	text-align: center;
+	z-index: 5;
+	padding: 12px;
+	border-top: 1px solid var(--borderColor);
+	.btn-group {
+		margin-right: 3px;
+	}
+}
+
+.c-menu--closed {
+	.c-form__action-panel {
+		left: calc(var(--navbarExpandWidth) + 1px);
+	}
+}
+
+.nav--open {
+	.c-form__action-panel {
+		left: calc(var(--navbarWidth) + 1px);
+	}
+}
+
+.fieldValue {
+	border-radius: 0.25rem;
+}
+
+.user-info--active {
+	.c-form__action-panel {
+		bottom: $h-footer-user-info;
+	}
+
+	.verticalScroll {
+		height: calc(100vh - 150px);
+	}
+}
+
+.footer-non--active {
+	.c-form__action-panel {
+		bottom: 0px;
+	}
+}
+
+.verticalScroll {
+	position: absolute;
+	left: 0;
+	height: calc(100vh - #{$h-edit-offset});
+	width: 100%;
+	overflow-x: hidden;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+
+.footer-non--active {
+	.verticalScroll {
+		height: 90vh;
+	}
+}
+
+.o-register-warning + .mainContainer,
+.o-register-error + .mainContainer {
+	.verticalScroll {
+		height: calc(100vh - #{$h-edit-offset} - #{$h-register-panel});
+	}
+}
+.o-register-error + .o-register-warning + .mainContainer {
+	.verticalScroll {
+		height: calc(100vh - #{$h-edit-offset} - #{$h-register-panel} - #{$h-register-panel});
+	}
+}
+
+@include media-breakpoint-down(sm) {
+	.c-form__action-panel {
+		bottom: $h-footer-limited;
+		width: 100%;
+		left: 0;
+	}
+
+	.verticalScroll {
+		height: calc(100vh - 112px);
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+
+	.user-info--active {
+		.verticalScroll {
+			height: calc(100vh - 31px);
+		}
+
+		.c-form__action-panel {
+			bottom: $h-footer;
+		}
+	}
+}
+
+.inventoryItems {
+	.fieldValue {
+		position: relative;
+	}
+
+	.input-group {
+		max-width: 100% !important;
+	}
+
+	.rowName .input-group {
+		max-width: 400px;
+	}
+
+	tfoot td {
+		background: #fafafb;
+
+		&.hideTd {
+			font-size: 0;
+			content-visibility: hidden;
+		}
+	}
+
+	//reboot correction for hidden list in table
+	.subProductsContainer ul {
+		margin-bottom: 0;
+	}
+
+	.inventoryRowGroup td,
+	.inventoryRowGroup td:hover {
+		background-color: var(--colorGray-100) !important;
+		color: #000 !important;
+	}
+}

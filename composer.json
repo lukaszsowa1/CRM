@@ -1,0 +1,161 @@
+{
+  "name": "yetiforce/yetiforce-crm",
+  "description": "An open and innovative CRM system. Our team created for you one of the most innovative CRM systems that supports mainly business processes and allows for customization according to your needs. Be ahead of your competition and implement YetiForce!",
+  "keywords": [
+    "YetiForceCRM",
+    "CRM",
+    "open source crm",
+    "best crm",
+    "YetiForce",
+    "ERP",
+    "PHP",
+    "Customer Relation Management",
+    "System CRM"
+  ],
+  "type": "project",
+  "license": "proprietary",
+  "homepage": "https://yetiforce.com/",
+  "support": {
+    "issues": "https://github.com/YetiForceCompany/YetiForceCRM/issues",
+    "wiki": "https://doc.yetiforce.com/",
+    "source": "https://github.com/YetiForceCompany/YetiForceCRM"
+  },
+  "authors": [
+    {
+      "name": "YetiForceCompany",
+      "email": "hello@yetiforce.com",
+      "homepage": "https://yetiforce.com/"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-openssl": "*",
+    "ext-curl": "*",
+    "ext-gd": "*",
+    "ext-pcre": "*",
+    "ext-xml": "*",
+    "ext-json": "*",
+    "ext-session": "*",
+    "ext-dom": "*",
+    "ext-zip": "*",
+    "ext-mbstring": "*",
+    "ext-ctype": "*",
+    "ext-soap": "*",
+    "ext-fileinfo": "*",
+    "ext-iconv": "*",
+    "ext-intl": "*",
+    "ext-spl": "*",
+    "ext-simplexml": "*",
+    "ext-bcmath": "*",
+    "ext-filter": "*",
+    "ext-zlib": "*",
+    "ext-hash": "*",
+    "ext-libxml": "*",
+    "composer/ca-bundle": "^1.1",
+    "sabre/dav": "^4.1",
+    "smarty/smarty": "^v5",
+    "phpmailer/phpmailer": "^v7.0.2",
+    "ezyang/htmlpurifier": "^v4.11.0",
+    "simshaun/recurr": "^v5.0",
+    "giggsey/libphonenumber-for-php": "^9",
+    "simplepie/simplepie": "^1",
+    "phpoffice/phpspreadsheet": "^5",
+    "pragmarx/google2fa": "^v9",
+    "milon/barcode": "^v13",
+    "ckeditor/ckeditor": "4.22.1",
+    "parsecsv/php-parsecsv": "^1.1.0",
+    "guzzlehttp/guzzle": "^7.0",
+    "nette/php-generator": "^4.1.3",
+    "yetiforce/csrf-magic": "^v1.1.7",
+    "php-debugbar/php-debugbar": "2.*",
+    "yetiforce/yii2": "^2.0.43",
+    "yetiforce/yetiforcepdf": "^0.1.47",
+    "adhocore/jwt": "^1.0",
+    "zbateson/mail-mime-parser": "^4.0",
+    "mlocati/spf-lib": "^3",
+    "phpmailer/dkimvalidator": "^v0.3",
+    "league/climate": "^3.6",
+    "twig/twig": "^3.0",
+    "illuminate/support": "^v10",
+    "globalcitizen/php-iban": "^4.0.0",
+    "chrome-php/chrome": "^v1.4.0",
+    "yiisoft/yii2-mongodb": "~3.0.0",
+    "setasign/fpdf": "1.8.*",
+    "setasign/fpdi": "^v2.3.6",
+    "notihnio/php-multipart-form-data-parser": "^2",
+    "symfony/filesystem": "^v6.4.13",
+    "league/oauth2-google": "^5.0",
+    "thenetworg/oauth2-azure": "^2.1",
+    "webklex/php-imap": "^6.1.0",
+    "bogdaan/open-location-code": "dev-master",
+    "doctrine/migrations": "^3.7",
+    "n1ebieski/ksef-php-client": "^1"
+  },
+  "require-dev": {
+    "zircote/swagger-php": "^4.0",
+    "php-webdriver/webdriver": "^1.8",
+    "phpunit/phpunit": "^9.5",
+    "phpunit/php-code-coverage": "^9.2",
+    "seld/jsonlint": "*",
+    "php-console/php-console": "^3.1",
+    "fr3d/swagger-assertions": "*",
+    "friendsofphp/php-cs-fixer": "^3.70"
+  },
+  "suggest": {
+    "ext-imagick": "Library recommended for securing potentially dangerous graphic files",
+    "ext-exif": "Improves security of uploaded files",
+    "ext-apcu": "Cache meta data in apcu to improve system performance",
+    "ext-ldap": "Protocol used to access databases that store information in a tree structure.",
+    "ext-opcache": "Improve system performance"
+  },
+  "replace": {
+    "yiisoft/yii2": "*"
+  },
+  "archive": {
+    "exclude": [
+      "tests"
+    ]
+  },
+  "config": {
+    "autoloader-suffix": "YT",
+    "optimize-autoloader": true,
+    "classmap-authoritative": false,
+    "platform": {
+      "ext-mongodb": "1.17.0"
+    },
+    "audit": {
+      "ignore": ["PKSA-sd3x-9jwt-jn4s", "PKSA-4d16-gn5t-2wt7"]
+    },
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
+  "autoload": {
+    "files": [
+      "app/Loader.php"
+    ],
+    "psr-4": {
+      "vtlib\\": "vtlib/Vtiger/",
+      "includes\\": "include/",
+      "App\\": "app/",
+      "Api\\": "api/webservice/",
+      "Config\\": "config/",
+      "Cron\\": "cron/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "post-update-cmd": "App\\Installer\\Composer::install",
+    "post-install-cmd": "App\\Installer\\Composer::install",
+    "dev": "composer update --no-interaction",
+    "prod": "composer update --no-interaction --no-dev",
+    "clear:all": "rm -rf composer.lock vendor public_html/vendor",
+    "prod:latest": "composer clear:all && composer prod"
+  }
+}

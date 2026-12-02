@@ -1,0 +1,42 @@
+{*<!-- {[The file is published on the basis of YetiForce Public License 7.0 that can be found in the following directory: licenses/LicenseEN.txt or yetiforce.com]} -->*}
+{strip}
+	<!-- tpl-Base-Edit-Inventory -->
+	<div class="js-inv-container">
+		{assign var="INVENTORY_MODEL" value=Vtiger_Inventory_Model::getInstance($MODULE_NAME)}
+		{if $INVENTORY_MODEL->isField('name')}
+			{assign var="BASIC_FIELD" value=$INVENTORY_MODEL->getField('name')}
+			{assign var="BASE_CURRENCY" value=Vtiger_Util_Helper::getBaseCurrency()}
+			{assign var="INVENTORY_ROWS" value=$RECORD->getInventoryData()}
+			{if $INVENTORY_ROWS}
+				{assign var="INVENTORY_ROW" value=current($INVENTORY_ROWS)}
+			{else}
+				{assign var="INVENTORY_ROW" value=[]}
+			{/if}
+			{if empty($INVENTORY_ROWS) && !$RECORD->getId()}
+				{assign var="INVENTORY_ROWS" value=$RECORD->getInventoryDefaultDataFields()}
+			{/if}
+			{if $INVENTORY_MODEL->isField('currency')}
+				{if $INVENTORY_ROW && !empty($INVENTORY_ROW['currency'])}
+					{assign var="CURRENCY" value=$INVENTORY_ROW['currency']}
+				{else}
+					{assign var="CURRENCY" value=$BASE_CURRENCY['id']}
+				{/if}
+				{assign var="CURRENCY_SYMBOLAND" value=\App\Fields\Currency::getById($CURRENCY)}
+			{/if}
+			{assign var="INVENTORY_ITEMS_NO" value=count($INVENTORY_ROWS)}
+			{assign var="RELATED_FIELD" value=\App\Field::getRelatedFieldForModule($MODULE_NAME, 'Accounts')}
+			{assign var="MAIN_PARAMS" value=$BASIC_FIELD->getParamsConfig()}
+			<input type="hidden" class="js-discount-config" value="{App\Purifier::encodeHtml(\App\Json::encode(Vtiger_Inventory_Model::getDiscountsConfig()))}">
+			<input type="hidden" class="js-tax-config" value="{App\Purifier::encodeHtml(\App\Json::encode(Vtiger_Inventory_Model::getTaxesConfig()))}">
+			<input type="hidden" id="inventoryItemsNo" value="{if $INVENTORY_ITEMS_NO}{$INVENTORY_ITEMS_NO}{else}1{/if}" />
+			<input type="hidden" id="accountReferenceField" value="{if $RELATED_FIELD}{$RELATED_FIELD['fieldname']}{/if}" />
+			<input type="hidden" id="inventoryLimit" value="{$MAIN_PARAMS['limit']}" />
+			<input type="hidden" id="isRequiredInventory" value="{$BASIC_FIELD->isRequired()|intval}" />
+			{include file=\App\Layout::getTemplatePath('Edit/InventoryHeader.tpl', $MODULE_NAME)}
+			{assign var=ROW_NO value=0}
+			{include file=\App\Layout::getTemplatePath('Edit/InventoryBlock.tpl', $MODULE_NAME) ADD_EMPTY_ROW=true}
+			{include file=\App\Layout::getTemplatePath('Edit/InventorySummary.tpl', $MODULE_NAME) ITEM_DATA=$INVENTORY_ROW}
+		{/if}
+	</div>
+	<!-- /tpl-Base-Edit-Inventory -->
+{/strip}
