@@ -1,0 +1,7 @@
+{
+	"php": {
+		"LBL_ADD_RECORD_CUSTOM": "Add record (custom)",
+		"LBL_MANDATORY_FIELDS_ONLY_INFO": "This form contains mandatory fields only. You can fill in the remaining fields later by editing the record.",
+		"LBL_NO_MANDATORY_FIELDS": "This module has no mandatory fields that you can fill in."
+	}
+}

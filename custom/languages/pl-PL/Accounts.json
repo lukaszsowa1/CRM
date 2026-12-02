@@ -1,0 +1,7 @@
+{
+	"php": {
+		"LBL_ADD_RECORD_CUSTOM": "Dodaj rekord (custom)",
+		"LBL_MANDATORY_FIELDS_ONLY_INFO": "Formularz zawiera tylko pola obowiązkowe. Pozostałe pola możesz uzupełnić później w edycji rekordu.",
+		"LBL_NO_MANDATORY_FIELDS": "Ten moduł nie ma pól obowiązkowych, które możesz uzupełnić."
+	}
+}
