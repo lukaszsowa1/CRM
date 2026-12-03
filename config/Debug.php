@@ -18,7 +18,7 @@ namespace Config;
 class Debug
 {
 	/** Enable saving logs to file. Values: false/true */
-	public static $LOG_TO_FILE = false;
+	public static $LOG_TO_FILE = true;
 
 	/** Enable saving logs profiling. Values: false/true */
 	public static $LOG_TO_PROFILE = false;
@@ -27,7 +27,7 @@ class Debug
 	public static $LOG_PROFILE_CATEGORIES = [];
 
 	/** Level of saved/displayed logs. Values: false = All / 3 = error and warning / ["error", "warning", "info", "trace", "profile"] */
-	public static $LOG_LEVELS = false;
+	public static $LOG_LEVELS = ['error', 'warning'];
 
 	/** Level of saved/displayed tracerts. // Values: int */
 	public static $LOG_TRACE_LEVEL = 0;
