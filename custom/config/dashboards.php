@@ -41,6 +41,18 @@
  *   module     'SQuoteEnquiries' (wymagane, gdy podano 'filter')
  *   statuses   (opcjonalnie) tylko te kolumny, np. ['PLL_DRAFT', 'PLL_IN_REALIZATION']
  *
+ * Gantt zapytań ('QuoteEnquiriesGantt') – oś czasu statusów z historii zmian; 'filter' + 'limit'
+ * (maks. zapytań, domyślnie 40), pola w 'data': module 'SQuoteEnquiries', days – zapytania otwarte
+ * oraz zmienione w ostatnich N dniach (domyślnie 90).
+ * Przepływ zapytań ('QuoteEnquiriesFlow') – diagram Sankeya przejść między statusami; 'filter',
+ * pola w 'data': module 'SQuoteEnquiries', days – zapytania utworzone w ostatnich N dniach (domyślnie 365).
+ *
+ * Widgety analiz (każdy na osobnej zakładce; przełączniki w nagłówku widgetu):
+ *   'ActivityCalendar'  kalendarz aktywności – 'data' => ['days' => 365, 'metric' => 'orders'|'value'|'enquiries']
+ *   'AccountsMap'       mapa kontrahentów (Leaflet) – współrzędne z u_yf_openstreetmap (cron OpenStreetMap)
+ *   'RelationsGraph'    mapa powiązań kontrahenta – 'limit' = maks. rekordów w grupie (domyślnie 40)
+ *   'RevenueTreemap'    drzewo przychodów: kategoria produktu → kontrahent → produkt
+ *
  * Lista rekordów (standardowy widget 'MiniList'): 'filter' + 'limit' (liczba wierszy), pola w 'data':
  *   module   moduł, np. 'SQuoteEnquiries'
  *   fields   kolumny – nazwy pól, np. ['subject', 'squoteenquiries_status']
@@ -61,6 +73,12 @@ return [
 		['module' => 'Home', 'widget' => 'DemoHeatmap', 'label' => 'Przykładowa mapa ciepła', 'description' => 'Mapa ciepła (dane przykładowe)', 'icon' => 'ti ti-grid-dots'],
 		['module' => 'Home', 'widget' => 'QuoteEnquiries', 'label' => 'Zapytania ofertowe – lista', 'description' => 'Lista rekordów', 'icon' => 'ti ti-list-details'],
 		['module' => 'Home', 'widget' => 'QuoteEnquiriesKanban', 'label' => 'Zapytania ofertowe – kanban', 'description' => 'Kanban: statusy jako kolumny, przeciąganie zmienia status', 'icon' => 'ti ti-layout-kanban'],
+		['module' => 'Home', 'widget' => 'QuoteEnquiriesGantt', 'label' => 'Zapytania ofertowe – Gantt', 'description' => 'Oś czasu statusów zapytań (Gantt)', 'icon' => 'ti ti-timeline'],
+		['module' => 'Home', 'widget' => 'QuoteEnquiriesFlow', 'label' => 'Zapytania ofertowe – przepływ', 'description' => 'Przepływ zapytań między statusami (Sankey)', 'icon' => 'ti ti-arrows-split'],
+		['module' => 'Home', 'widget' => 'ActivityCalendar', 'label' => 'Kalendarz aktywności', 'description' => 'Kalendarz aktywności (dni roku jako kratki)', 'icon' => 'ti ti-calendar-stats'],
+		['module' => 'Home', 'widget' => 'AccountsMap', 'label' => 'Mapa kontrahentów', 'description' => 'Mapa kontrahentów (Leaflet)', 'icon' => 'ti ti-map-pin'],
+		['module' => 'Home', 'widget' => 'RelationsGraph', 'label' => 'Mapa powiązań', 'description' => 'Graf powiązań kontrahenta', 'icon' => 'ti ti-affiliate'],
+		['module' => 'Home', 'widget' => 'RevenueTreemap', 'label' => 'Drzewo przychodów', 'description' => 'Treemap sprzedaży', 'icon' => 'ti ti-layout-grid'],
 	],
 
 	'layouts' => [
@@ -105,6 +123,35 @@ return [
 				'limit' => 30, // maks. kart w kolumnie
 				'data' => ['module' => 'SQuoteEnquiries'],
 			],
+			[
+				'widget' => 'QuoteEnquiriesGantt', // custom/modules/Home/dashboards/QuoteEnquiriesGantt.php
+				'title' => 'Oś czasu zapytań',
+				'w' => 12, 'h' => 8,
+				'filter' => 'All',
+				'limit' => 40, // maks. zapytań na wykresie
+				'data' => ['module' => 'SQuoteEnquiries', 'days' => 90],
+			],
+		],
+		'analizy' => [
+			[
+				'widget' => 'QuoteEnquiriesFlow', // custom/modules/Home/dashboards/QuoteEnquiriesFlow.php
+				'title' => 'Przepływ zapytań ofertowych',
+				'w' => 12, 'h' => 7,
+				'filter' => 'All',
+				'data' => ['module' => 'SQuoteEnquiries', 'days' => 365],
+			],
+		],
+		'kalendarz' => [
+			['widget' => 'ActivityCalendar', 'title' => 'Kalendarz aktywności', 'w' => 12, 'h' => 5, 'data' => ['days' => 365, 'metric' => 'orders']],
+		],
+		'mapa' => [
+			['widget' => 'AccountsMap', 'title' => 'Mapa kontrahentów', 'w' => 12, 'h' => 10],
+		],
+		'powiazania' => [
+			['widget' => 'RelationsGraph', 'title' => 'Mapa powiązań kontrahenta', 'w' => 12, 'h' => 10, 'limit' => 40],
+		],
+		'przychody' => [
+			['widget' => 'RevenueTreemap', 'title' => 'Drzewo przychodów', 'w' => 12, 'h' => 10],
 		],
 	],
 
@@ -118,5 +165,14 @@ return [
 				'*' => 'zapytania', // wszystkie role; kanban pokazuje tylko rekordy, do których użytkownik ma dostęp
 			],
 		],
+		'Analizy' => [
+			'roles' => [
+				'*' => 'analizy',
+			],
+		],
+		'Kalendarz aktywności' => ['roles' => ['*' => 'kalendarz']],
+		'Mapa kontrahentów' => ['roles' => ['*' => 'mapa']],
+		'Mapa powiązań' => ['roles' => ['*' => 'powiazania']],
+		'Drzewo przychodów' => ['roles' => ['*' => 'przychody']],
 	],
 ];
