@@ -1,0 +1,28 @@
+{
+	"php": {
+		"LBL_RECORD_STATE_AT": "Stan rekordu na dzień",
+		"LBL_RSA_MOMENT": "Stan na moment",
+		"LBL_RSA_NOW": "Teraz",
+		"LBL_RSA_TIMELINE": "Oś zmian",
+		"LBL_RSA_ONLY_DIFF": "Tylko pola różniące się od obecnych",
+		"LBL_RSA_FIELD": "Pole",
+		"LBL_RSA_VALUE_THEN": "Wartość w wybranym momencie",
+		"LBL_RSA_VALUE_NOW": "Wartość obecna",
+		"LBL_RSA_NOT_EXISTED": "Rekord jeszcze nie istniał – został utworzony %s.",
+		"LBL_RSA_CREATED": "utworzenie rekordu",
+		"LBL_RSA_DIFF_COUNT": "Pola różniące się od obecnego stanu: %s",
+		"LBL_RSA_NO_DIFF": "Stan zgodny z obecnym",
+		"LBL_RSA_CHANGED_LATER": "zmieniono później %s× (ostatnio %s · %s)",
+		"LBL_RSA_CHANGED_BEFORE": "ustawiono %s · %s",
+		"LBL_RSA_OLDEST_KNOWN": "Najstarszy znany stan (przed pierwszą zarejestrowaną zmianą)",
+		"LBL_RSA_FIELDS_CHANGED": "zmienione pola: %s",
+		"LBL_RSA_RECORD_STATE": "Stan rekordu",
+		"LBL_RSA_EMPTY": "puste",
+		"LBL_RSA_STATE_CHANGE": "zmiana stanu",
+		"LBL_RSA_STATE_ACTIVE": "Aktywny",
+		"LBL_RSA_STATE_TRASH": "W koszu",
+		"LBL_RSA_STATE_ARCHIVED": "Zarchiwizowany",
+		"LBL_RSA_INFO": "Stan jest odtwarzany z historii zmian (cofanie od stanu obecnego). Pola zmienione z pominięciem historii, pozycje produktowe i powiązania nie są odtwarzane.",
+		"LBL_RSA_TRUNCATED": "Rekord ma bardzo długą historię – uwzględniono tylko najnowsze wpisy, starsze stany mogą być niepełne."
+	}
+}

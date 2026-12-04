@@ -1,0 +1,28 @@
+{
+	"php": {
+		"LBL_RECORD_STATE_AT": "Record state at date",
+		"LBL_RSA_MOMENT": "State at",
+		"LBL_RSA_NOW": "Now",
+		"LBL_RSA_TIMELINE": "Change timeline",
+		"LBL_RSA_ONLY_DIFF": "Only fields different from current",
+		"LBL_RSA_FIELD": "Field",
+		"LBL_RSA_VALUE_THEN": "Value at selected moment",
+		"LBL_RSA_VALUE_NOW": "Current value",
+		"LBL_RSA_NOT_EXISTED": "The record did not exist yet – it was created %s.",
+		"LBL_RSA_CREATED": "record created",
+		"LBL_RSA_DIFF_COUNT": "Fields different from current state: %s",
+		"LBL_RSA_NO_DIFF": "Same as current state",
+		"LBL_RSA_CHANGED_LATER": "changed later %s× (last %s · %s)",
+		"LBL_RSA_CHANGED_BEFORE": "set %s · %s",
+		"LBL_RSA_OLDEST_KNOWN": "Oldest known state (before first recorded change)",
+		"LBL_RSA_FIELDS_CHANGED": "fields changed: %s",
+		"LBL_RSA_RECORD_STATE": "Record state",
+		"LBL_RSA_EMPTY": "empty",
+		"LBL_RSA_STATE_CHANGE": "state change",
+		"LBL_RSA_STATE_ACTIVE": "Active",
+		"LBL_RSA_STATE_TRASH": "In trash",
+		"LBL_RSA_STATE_ARCHIVED": "Archived",
+		"LBL_RSA_INFO": "The state is rebuilt from the change history (undoing changes from the current state). Fields changed outside the history, inventory items and relations are not rebuilt.",
+		"LBL_RSA_TRUNCATED": "The record has a very long history – only the latest entries were used, older states may be incomplete."
+	}
+}
