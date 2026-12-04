@@ -26,6 +26,7 @@
 		.c-kanban__card-meta { display: flex; align-items: center; gap: .4rem; margin-top: .4rem; font-size: .75rem; color: #5b6474; min-width: 0; }
 		.c-kanban__card-meta > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		.c-kanban__account { display: block; margin-top: .15rem; font-size: .78rem; color: #344054; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.c-kanban__lock { flex: none; color: #98a2b3; overflow: visible !important; }
 		.c-kanban__avatar { flex: none; margin-left: auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #e5eef2; color: #01374d; font-size: .65rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 		.c-kanban__empty { color: #98a2b3; font-size: .8rem; text-align: center; padding: .75rem .25rem; border: 1px dashed #d0d5dd; border-radius: 8px; }
 		.c-kanban__list > .c-kanban__card ~ .c-kanban__empty { display: none; }

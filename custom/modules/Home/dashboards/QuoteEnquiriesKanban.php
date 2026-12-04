@@ -81,8 +81,10 @@ class Home_QuoteEnquiriesKanban_Dashboard extends Vtiger_IndexAjax_View
 	{
 		$limit = (int) ($this->widget->get('limit') ?: 30);
 		$editable = $this->isStatusEditable();
+		$lockedStatuses = self::getLockedStatuses();
 		$board = [];
 		foreach ($columns as $status => $label) {
+			$locked = \in_array($status, $lockedStatuses, true);
 			$queryGenerator = $this->getQueryGenerator();
 			$queryGenerator->addCondition(self::STATUS_FIELD, $status, 'e');
 			$total = (int) $queryGenerator->createQuery()->count();
@@ -102,7 +104,8 @@ class Home_QuoteEnquiriesKanban_Dashboard extends Vtiger_IndexAjax_View
 						'owner' => $ownerName,
 						'initials' => $this->getInitials($ownerName),
 						'date' => \App\Fields\DateTime::formatToViewDate($row['createdtime']),
-						'draggable' => $editable && \App\Privilege::isPermitted(self::MODULE, 'EditView', $id),
+						'locked' => $locked,
+						'draggable' => !$locked && $editable && \App\Privilege::isPermitted(self::MODULE, 'EditView', $id),
 					];
 				}
 			}
@@ -115,6 +118,16 @@ class Home_QuoteEnquiriesKanban_Dashboard extends Vtiger_IndexAjax_View
 			];
 		}
 		return $board;
+	}
+
+	/**
+	 * Statusy blokujące rekord (lockFields modułu, custom/modules/SQuoteEnquiries) – z nich nie można zmienić statusu.
+	 *
+	 * @return string[]
+	 */
+	public static function getLockedStatuses(): array
+	{
+		return (array) (\CRMEntity::getInstance(self::MODULE)->getLockFields()[self::STATUS_FIELD] ?? []);
 	}
 
 	/**

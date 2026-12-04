@@ -21,7 +21,7 @@
 					</header>
 					<ul class="c-kanban__list js-kanban-list">
 						{foreach from=$COLUMN['cards'] item=CARD}
-							<li class="c-kanban__card js-kanban-card" data-id="{$CARD['id']}" draggable="{if $CARD['draggable']}true{else}false{/if}" {if !$CARD['draggable']}title="Brak uprawnień do zmiany statusu"{/if}>
+							<li class="c-kanban__card js-kanban-card" data-id="{$CARD['id']}" draggable="{if $CARD['draggable']}true{else}false{/if}" {if $CARD['locked']}title="Rekord zablokowany – nie można zmienić statusu"{elseif !$CARD['draggable']}title="Brak uprawnień do zmiany statusu"{/if}>
 								<a class="c-kanban__card-title" href="{$CARD['url']}" draggable="false">{\App\Purifier::encodeHtml($CARD['subject'])}</a>
 								{if $CARD['account']}
 									<span class="c-kanban__account"><span class="ti ti-building mr-1" aria-hidden="true"></span>{\App\Purifier::encodeHtml($CARD['account'])}</span>
@@ -29,6 +29,9 @@
 								<div class="c-kanban__card-meta">
 									<span>{\App\Purifier::encodeHtml($CARD['number'])}</span>
 									<span>· {$CARD['date']}</span>
+									{if $CARD['locked']}
+										<span class="ti ti-lock c-kanban__lock" aria-hidden="true"></span>
+									{/if}
 									<span class="c-kanban__avatar" title="{\App\Purifier::encodeHtml($CARD['owner'])}">{\App\Purifier::encodeHtml($CARD['initials'])}</span>
 								</div>
 							</li>

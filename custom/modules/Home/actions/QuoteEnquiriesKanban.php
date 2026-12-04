@@ -32,6 +32,9 @@ class Home_QuoteEnquiriesKanban_Action extends \App\Controller\Action
 			throw new \App\Exceptions\NoPermittedToRecord('ERR_NO_PERMISSIONS_FOR_THE_RECORD', 406);
 		}
 		$this->record = Vtiger_Record_Model::getInstanceById($recordId, self::MODULE);
+		if ($this->record->isLockByFields()) {
+			throw new \App\Exceptions\NoPermittedToRecord('Rekord jest zablokowany – nie można zmienić statusu.', 406);
+		}
 		$statusField = $this->record->getModule()->getFieldByName(self::STATUS_FIELD);
 		if (!$this->record->isEditable() || !$statusField || !$statusField->isEditable()) {
 			throw new \App\Exceptions\NoPermittedToRecord('ERR_NO_PERMISSIONS_FOR_THE_RECORD', 406);
