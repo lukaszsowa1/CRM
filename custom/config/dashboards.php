@@ -52,6 +52,16 @@
  *   'AccountsMap'       mapa kontrahentów (Leaflet) – współrzędne z u_yf_openstreetmap (cron OpenStreetMap)
  *   'RelationsGraph'    mapa powiązań kontrahenta – 'limit' = maks. rekordów w grupie (domyślnie 40)
  *   'RevenueTreemap'    drzewo przychodów: kategoria produktu → kontrahent → produkt
+ *   'MyDay'             mój dzień – 'data' => ['upcomingDays' => 3, 'enquiries' => 5]
+ *   'StaleEnquiries'    wiszące zapytania – 'limit', 'data' => ['days' => 7] (próg dni bez zmiany statusu)
+ *   'LostCustomers'     klienci, którzy przestali zamawiać – 'limit'
+ *   'KpiTiles'          kluczowe liczby (kafelki z trendem)
+ *   'SalesTarget'       cel a wykonanie – 'data' => ['monthlyTarget' => kwota netto]
+ *   'SalesForecast'     prognoza sprzedaży – 'data' => ['months' => 3]
+ *   'CustomersPareto'   analiza ABC (Pareto)
+ *   'ProductPairs'      produkty kupowane razem – 'data' => ['minOrders' => 3]
+ *   'CustomersRfm'      segmentacja klientów (RFM)
+ *   'CustomerCohorts'   kohorty klientów
  *
  * Lista rekordów (standardowy widget 'MiniList'): 'filter' + 'limit' (liczba wierszy), pola w 'data':
  *   module   moduł, np. 'SQuoteEnquiries'
@@ -79,6 +89,16 @@ return [
 		['module' => 'Home', 'widget' => 'AccountsMap', 'label' => 'Mapa kontrahentów', 'description' => 'Mapa kontrahentów (Leaflet)', 'icon' => 'ti ti-map-pin'],
 		['module' => 'Home', 'widget' => 'RelationsGraph', 'label' => 'Mapa powiązań', 'description' => 'Graf powiązań kontrahenta', 'icon' => 'ti ti-affiliate'],
 		['module' => 'Home', 'widget' => 'RevenueTreemap', 'label' => 'Drzewo przychodów', 'description' => 'Treemap sprzedaży', 'icon' => 'ti ti-layout-grid'],
+		['module' => 'Home', 'widget' => 'MyDay', 'label' => 'Mój dzień', 'description' => 'Zadania, spotkania i moje zapytania', 'icon' => 'ti ti-sun'],
+		['module' => 'Home', 'widget' => 'StaleEnquiries', 'label' => 'Wiszące zapytania', 'description' => 'Zapytania bez zmiany statusu od N dni', 'icon' => 'ti ti-hourglass'],
+		['module' => 'Home', 'widget' => 'LostCustomers', 'label' => 'Klienci, którzy przestali zamawiać', 'description' => 'Klienci poza swoim rytmem zamówień', 'icon' => 'ti ti-user-off'],
+		['module' => 'Home', 'widget' => 'KpiTiles', 'label' => 'Kluczowe liczby', 'description' => 'Kafelki KPI z trendem', 'icon' => 'ti ti-dashboard'],
+		['module' => 'Home', 'widget' => 'SalesTarget', 'label' => 'Cel a wykonanie', 'description' => 'Wykonanie celu miesięcznego', 'icon' => 'ti ti-target-arrow'],
+		['module' => 'Home', 'widget' => 'SalesForecast', 'label' => 'Prognoza sprzedaży', 'description' => 'Trend i prognoza na 3 miesiące', 'icon' => 'ti ti-chart-arrows-vertical'],
+		['module' => 'Home', 'widget' => 'CustomersPareto', 'label' => 'Analiza ABC (Pareto)', 'description' => 'Udział klientów w sprzedaży', 'icon' => 'ti ti-chart-bar'],
+		['module' => 'Home', 'widget' => 'ProductPairs', 'label' => 'Produkty kupowane razem', 'description' => 'Pary produktów w zamówieniach', 'icon' => 'ti ti-link'],
+		['module' => 'Home', 'widget' => 'CustomersRfm', 'label' => 'Segmentacja klientów (RFM)', 'description' => 'Segmenty klientów RFM', 'icon' => 'ti ti-chart-dots'],
+		['module' => 'Home', 'widget' => 'CustomerCohorts', 'label' => 'Kohorty klientów', 'description' => 'Powroty klientów wg miesiąca startu', 'icon' => 'ti ti-table'],
 	],
 
 	'layouts' => [
@@ -153,6 +173,22 @@ return [
 		'przychody' => [
 			['widget' => 'RevenueTreemap', 'title' => 'Drzewo przychodów', 'w' => 12, 'h' => 10],
 		],
+		'moja-praca' => [
+			['widget' => 'MyDay', 'title' => 'Mój dzień', 'w' => 6, 'h' => 8, 'data' => ['upcomingDays' => 3, 'enquiries' => 5]],
+			['widget' => 'StaleEnquiries', 'title' => 'Wiszące zapytania', 'w' => 6, 'h' => 8, 'limit' => 15, 'data' => ['days' => 7]],
+			['widget' => 'LostCustomers', 'title' => 'Klienci, którzy przestali zamawiać', 'w' => 12, 'h' => 6, 'limit' => 15],
+		],
+		'wyniki' => [
+			['widget' => 'KpiTiles', 'title' => 'Kluczowe liczby', 'w' => 12, 'h' => 3],
+			['widget' => 'SalesTarget', 'title' => 'Cel a wykonanie', 'w' => 12, 'h' => 6, 'data' => ['monthlyTarget' => 750000]], // cel miesięczny, zł netto
+			['widget' => 'SalesForecast', 'title' => 'Prognoza sprzedaży', 'w' => 12, 'h' => 6, 'data' => ['months' => 3]],
+		],
+		'analiza-klientow' => [
+			['widget' => 'CustomersPareto', 'title' => 'Analiza ABC (Pareto)', 'w' => 6, 'h' => 7],
+			['widget' => 'ProductPairs', 'title' => 'Produkty kupowane razem', 'w' => 6, 'h' => 7, 'data' => ['minOrders' => 3]],
+			['widget' => 'CustomersRfm', 'title' => 'Segmentacja klientów (RFM)', 'w' => 6, 'h' => 7],
+			['widget' => 'CustomerCohorts', 'title' => 'Kohorty klientów', 'w' => 6, 'h' => 7],
+		],
 	],
 
 	'roles' => [
@@ -174,5 +210,8 @@ return [
 		'Mapa kontrahentów' => ['roles' => ['*' => 'mapa']],
 		'Mapa powiązań' => ['roles' => ['*' => 'powiazania']],
 		'Drzewo przychodów' => ['roles' => ['*' => 'przychody']],
+		'Moja praca' => ['roles' => ['*' => 'moja-praca']],
+		'Wyniki' => ['roles' => ['*' => 'wyniki']],
+		'Analiza klientów' => ['roles' => ['*' => 'analiza-klientow']],
 	],
 ];
