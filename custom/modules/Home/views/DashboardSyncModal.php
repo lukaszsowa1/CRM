@@ -2,6 +2,7 @@
 /**
  * Custom: okno „Konfiguracja pulpitów” – podgląd układów per rola (z custom/config/dashboards.php)
  * i przycisk „Synchronizuj”, który zapisuje je do bazy (Home_DashboardSync_Action, mode=apply).
+ * Okno pokazuje tylko zakładkę główną (bez np. kanbana zapytań); synchronizacja zapisuje wszystkie zakładki.
  * Tylko administrator.
  */
 class Home_DashboardSyncModal_View extends \App\Controller\Modal
@@ -37,7 +38,7 @@ class Home_DashboardSyncModal_View extends \App\Controller\Modal
 	{
 		$viewer = $this->getViewer($request);
 		try {
-			$viewer->assign('RESULT', (new Home_DashboardSync_Model())->run(true));
+			$viewer->assign('RESULT', Home_DashboardSync_Model::onlyMainTab((new Home_DashboardSync_Model())->run(true)));
 			$viewer->assign('ERROR', '');
 		} catch (\Throwable $e) {
 			$viewer->assign('RESULT', ['roles' => [], 'lines' => [], 'changes' => 0, 'summary' => '']);

@@ -72,7 +72,6 @@
 			<table class="c-dsync__table">
 				<thead>
 					<tr>
-						<th>Zakładka</th>
 						<th>Rola</th>
 						<th>Układ</th>
 						<th>Widgety</th>
@@ -82,7 +81,6 @@
 				<tbody>
 					{foreach from=$RESULT['roles'] item=ROLE}
 						<tr class="{if 'none' === $ROLE['status']}c-dsync__row--muted{/if}">
-							<td class="c-dsync__muted">{\App\Purifier::encodeHtml($ROLE['tab'])}</td>
 							<td class="c-dsync__role">
 								<span style="padding-left: {$ROLE['depth'] * 0.875}rem">
 									{if $ROLE['depth']}<span class="c-dsync__branch" aria-hidden="true">└</span>{/if}

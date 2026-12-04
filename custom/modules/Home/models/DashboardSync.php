@@ -114,12 +114,53 @@ class Home_DashboardSync_Model
 			$layoutReport[$name] = [
 				'widgets' => array_map([$this, 'describeWidget'], $specs),
 				'roles' => array_values(array_unique(array_map(fn ($r) => $r['roleName'] . ($r['tab'] === self::MAIN_TAB_LABEL ? '' : " ({$r['tab']})"), array_filter($this->report, fn ($r) => $r['layout'] === $name)))),
+				'tabs' => array_values(array_unique(array_column(array_filter($this->report, fn ($r) => $r['layout'] === $name), 'tab'))),
 			];
 		}
 		return [
 			'lines' => $this->lines, 'changes' => $changes, 'summary' => $summary, 'dryRun' => $dryRun,
 			'roles' => $this->report, 'layouts' => $layoutReport, 'tabs' => array_column($tabs, 'name'),
 		];
+	}
+
+	/**
+	 * Wynik run() zawężony do zakładki głównej (okno „Konfiguracja pulpitów”): bez ról, układów
+	 * i zmian dotyczących innych zakładek. Synchronizacja i tak zapisuje wszystkie zakładki.
+	 *
+	 * @param array $result wynik run()
+	 *
+	 * @return array
+	 */
+	public static function onlyMainTab(array $result): array
+	{
+		$result['roles'] = array_values(array_filter($result['roles'], fn ($r) => self::MAIN_TAB_LABEL === $r['tab']));
+		$visible = $hidden = [];
+		foreach ($result['layouts'] as $name => $layout) {
+			if (!$layout['tabs'] || \in_array(self::MAIN_TAB_LABEL, $layout['tabs'], true)) {
+				$visible[$name] = $layout;
+			} else {
+				$hidden[$name] = $layout;
+			}
+		}
+		$result['layouts'] = $visible;
+		$widgetNames = fn (array $layouts) => array_merge([], ...array_values(array_map(fn ($l) => array_column($l['widgets'], 'widget'), $layouts)));
+		$hiddenWidgets = array_diff($widgetNames($hidden), $widgetNames($visible));
+		$hiddenTabs = array_diff($result['tabs'], [self::MAIN_TAB_LABEL]);
+		$result['lines'] = array_values(array_filter($result['lines'], function ($line) use ($hiddenTabs, $hiddenWidgets) {
+			foreach ($hiddenTabs as $tab) {
+				if (str_contains($line, "[{$tab}]") || str_contains($line, "zakładka pulpitu '{$tab}'")) {
+					return false;
+				}
+			}
+			foreach ($hiddenWidgets as $widget) {
+				if ("+ rejestracja widgetu {$widget}" === $line) {
+					return false;
+				}
+			}
+			return true;
+		}));
+		$result['changes'] = \count(array_filter($result['roles'], fn ($r) => \in_array($r['status'], ['update', 'remove'], true)));
+		return $result;
 	}
 
 	/**

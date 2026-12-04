@@ -637,7 +637,12 @@ $.Class(
 			}
 		},
 
+		/** Custom: przycisk „Synchronizuj pulpity” widoczny tylko na zakładce głównej (Pulpit, id 1). */
+		toggleDashboardSyncButton: function () {
+			$('.js-dashboard-sync-btn').toggleClass('d-none', Number(this.getCurrentDashboard()) !== 1);
+		},
 		registerEvents: function () {
+			this.toggleDashboardSyncButton();
 			this.registerGrid();
 			this.registerRefreshWidget();
 			this.removeWidget();
