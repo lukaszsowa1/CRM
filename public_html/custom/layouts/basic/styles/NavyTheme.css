@@ -1,0 +1,554 @@
+/* Custom: ciemny motyw „granatowy” (nie czarny).
+ * Włączany klasą html.t-navy – przełącznik w prawym górnym rogu nagłówka
+ * (custom/layouts/basic/modules/Vtiger/PageHeader.tpl), wybór zapamiętany w przeglądarce (localStorage „yf-theme”).
+ * Arkusz jest niezależny od skórki użytkownika – wszystkie reguły działają tylko przy html.t-navy. */
+
+html.t-navy {
+	color-scheme: dark;
+	/* Paleta */
+	--navy-bg: #0f1c30;        /* tło obszaru roboczego */
+	--navy-deep: #0b1627;      /* nagłówek, menu boczne, stopka */
+	--navy-surface: #15253d;   /* karty, panele, widgety, okna */
+	--navy-surface-2: #1b2e4b; /* nagłówki kart, pola, wiersze nagłówków tabel */
+	--navy-surface-3: #233a5c; /* najechanie, aktywne */
+	--navy-border: #2a4268;
+	--navy-border-strong: #36527d;
+	--navy-text: #e2e9f4;
+	--navy-muted: #9fb0c9;
+	--navy-link: #8ab8ff;
+	--navy-accent: #2f6fd6;
+	--navy-accent-hover: #3b7ce6;
+
+	/* Zmienne YetiForce */
+	--colorWhite: #ffffff;
+	--colorGray-50: #14233a;
+	--colorGray-100: #1b2e4b;
+	--colorGray-200: #2a4268;
+	--colorGray-300: #36527d;
+	--colorGray-400: #7f93b2;
+	--colorGray-700: #c9d5e6;
+	--colorTypography: var(--navy-text);
+	--colorPrimary: #6aa6f5;
+	--colorPrimaryFocus: rgba(106, 166, 245, 0.25);
+	--colorLink: var(--navy-link);
+	--background: var(--navy-deep);
+	--borderColor: var(--navy-border);
+	--borderFieldsColor: var(--navy-border-strong);
+	--navTabActiveColor: var(--navy-surface-3);
+	--backgroundAlertSuccess: #12372a;
+	--colorAlertSuccess: #7ee2a8;
+	--backgroundAlertWarning: #3d2e12;
+	--colorAlertWarning: #f5c46b;
+	--backgroundAlertError: #45202a;
+	--colorAlertError: #ff9aa5;
+	--backgroundAlertActive: #2a2b5a;
+	--colorAlertActive: #b3b0ff;
+	--backgroundAlertInfo: #172f55;
+	--colorAlertInfo: #8ab8ff;
+	--backgroundAlertInactive: #1f2f47;
+	--colorAlertInactive: #aab6c8;
+
+	/* Zmienne skórki twilight (custom) */
+	--ui-accent-tint: var(--navy-surface-3);
+	--ui-border: var(--navy-border);
+	--ui-border-strong: var(--navy-border-strong);
+	--ui-ink: var(--navy-text);
+	--ui-muted: var(--navy-muted);
+	--ui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--ui-shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+
+	/* Bootstrap */
+	--secondary: var(--navy-muted);
+	--light: var(--navy-surface-2);
+	--dark: var(--navy-text);
+}
+
+/* ---------- Podstawy ---------- */
+html.t-navy body,
+html.t-navy #page,
+html.t-navy .mainBody,
+html.t-navy .o-vtiger-index-container .mainBody,
+html.t-navy .container-fluid-main,
+html.t-navy .bodyContents,
+html.t-navy .contentsDiv {
+	background-color: var(--navy-bg) !important;
+	color: var(--navy-text);
+}
+html.t-navy h1, html.t-navy h2, html.t-navy h3, html.t-navy h4, html.t-navy h5, html.t-navy h6,
+html.t-navy .h1, html.t-navy .h2, html.t-navy .h3, html.t-navy .h4, html.t-navy .h5, html.t-navy .h6,
+html.t-navy label, html.t-navy legend, html.t-navy dt, html.t-navy dd, html.t-navy strong {
+	color: inherit;
+}
+html.t-navy a:not(.btn):not(.dropdown-item):not(.nav-link):not(.page-link) {
+	color: var(--navy-link);
+}
+html.t-navy a:not(.btn):hover {
+	color: #b5d1ff;
+}
+html.t-navy hr { border-top-color: var(--navy-border); }
+html.t-navy .text-dark, html.t-navy .text-body, html.t-navy .text-black { color: var(--navy-text) !important; }
+html.t-navy .text-muted, html.t-navy .text-secondary, html.t-navy .small.text-muted { color: var(--navy-muted) !important; }
+html.t-navy .text-primary { color: var(--colorPrimary) !important; }
+html.t-navy .text-success { color: #5fd394 !important; }
+html.t-navy .text-danger { color: #ff8b98 !important; }
+html.t-navy .text-info { color: #6fc8ef !important; }
+html.t-navy .bg-white, html.t-navy .bg-light { background-color: var(--navy-surface) !important; }
+html.t-navy .border, html.t-navy .border-top, html.t-navy .border-bottom, html.t-navy .border-left, html.t-navy .border-right { border-color: var(--navy-border) !important; }
+html.t-navy ::selection { background: #2f6fd6; color: #fff; }
+html.t-navy * { scrollbar-color: #36527d transparent; }
+
+/* ---------- Nagłówek, menu, stopka ---------- */
+html.t-navy .c-header,
+html.t-navy .c-menu__container,
+html.t-navy .c-menu__header,
+html.t-navy .c-footer,
+html.t-navy .footerContainer {
+	background-color: var(--navy-deep) !important;
+	border-color: var(--navy-border) !important;
+	color: var(--navy-text);
+}
+html.t-navy .c-header { box-shadow: 0 1px 0 var(--navy-border); }
+html.t-navy .c-header .c-header__btn,
+html.t-navy .c-header .btn-light {
+	background: var(--navy-surface);
+	border-color: var(--navy-border);
+	color: var(--navy-text);
+}
+html.t-navy .c-header .c-header__btn:hover,
+html.t-navy .c-header .btn-light:hover {
+	background: var(--navy-surface-3);
+	color: #fff;
+}
+html.t-navy .c-menu__item a .c-menu__item__text { color: var(--navy-text); }
+html.t-navy .c-menu__item a.active,
+html.t-navy .c-menu__item a.active .c-menu__item__text { background: var(--navy-surface-3); color: #fff; }
+html.t-navy .c-menu__item a:hover { background: var(--navy-accent) !important; }
+html.t-navy .c-modernCompany,
+html.t-navy .c-modernCompany__name,
+html.t-navy .c-modernCompany__companyName { color: var(--navy-text); }
+html.t-navy .o-breadcrumb,
+html.t-navy .o-breadcrumb__container,
+html.t-navy .breadcrumb { background: transparent; color: var(--navy-text); }
+html.t-navy .c-searchbarGlobal,
+html.t-navy .c-searchbarGlobal .form-control,
+html.t-navy .c-searchbarGlobal .select2-selection { background: var(--navy-surface) !important; color: var(--navy-text); }
+
+/* ---------- Karty, panele, widgety ---------- */
+html.t-navy .card,
+html.t-navy .c-panel,
+html.t-navy .detailViewContainer,
+html.t-navy .detailViewInfo,
+html.t-navy .c-detail-widget,
+html.t-navy .dashboardWidget,
+html.t-navy .list-group-item,
+html.t-navy .tab-content,
+html.t-navy .well,
+html.t-navy .jumbotron,
+html.t-navy .summaryView,
+html.t-navy .blockContainer,
+html.t-navy .fc,
+html.t-navy .fc-view {
+	background-color: var(--navy-surface) !important;
+	border-color: var(--navy-border) !important;
+	color: var(--navy-text);
+}
+html.t-navy .card-header,
+html.t-navy .card-footer,
+html.t-navy .c-panel__header,
+html.t-navy .blockHeader,
+html.t-navy .c-detail-widget__header,
+html.t-navy .dashboardWidget .dashboardWidgetHeader,
+html.t-navy .dashboardWidgetFooter,
+html.t-navy .widget_header {
+	background-color: var(--navy-surface-2) !important;
+	border-color: var(--navy-border) !important;
+	color: var(--navy-text);
+}
+html.t-navy .c-panel__header,
+html.t-navy .dashboardWidget .dashboardWidgetHeader .js-widget__header__title { color: var(--navy-text) !important; }
+html.t-navy .dashboardWidget .widgetHr { border-color: var(--navy-border); }
+html.t-navy .fieldLabel,
+html.t-navy .fieldValue,
+html.t-navy .c-detail-widget__table td { background-color: transparent !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .fieldLabel, html.t-navy .fieldLabel label { color: var(--navy-muted) !important; }
+html.t-navy .gridster, html.t-navy .grid-stack { background: transparent; }
+
+/* ---------- Zakładki ---------- */
+html.t-navy .nav-tabs { border-color: var(--navy-border); }
+html.t-navy .nav-tabs .nav-link,
+html.t-navy .nav-pills .nav-link,
+html.t-navy .related .nav-link { color: var(--navy-muted); background: transparent; border-color: transparent; }
+html.t-navy .nav-tabs .nav-link:hover,
+html.t-navy .related .nav-link:hover { color: var(--navy-text); border-color: var(--navy-border); }
+html.t-navy .nav-tabs .nav-link.active,
+html.t-navy .nav-tabs .nav-item.show .nav-link,
+html.t-navy .related .nav-link.active,
+html.t-navy .nav-pills .nav-link.active {
+	background: var(--navy-surface) !important;
+	color: #fff !important;
+	border-color: var(--navy-border) var(--navy-border) var(--navy-surface) !important;
+}
+
+/* ---------- Tabele ---------- */
+html.t-navy .table,
+html.t-navy table { color: var(--navy-text); border-color: var(--navy-border); }
+html.t-navy .table th,
+html.t-navy .table td,
+html.t-navy .table thead th { border-color: var(--navy-border) !important; }
+html.t-navy .table thead th,
+html.t-navy .c-modernTable__th,
+html.t-navy .listViewHeaders th,
+html.t-navy .listViewHeaders td,
+html.t-navy .table .thead-light th { background-color: var(--navy-surface-2) !important; color: var(--navy-muted) !important; }
+html.t-navy .c-modernTable__th.columnSorted { background-color: var(--navy-surface-3) !important; color: #fff !important; }
+html.t-navy .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(255, 255, 255, 0.025); }
+html.t-navy .table-hover tbody tr:hover,
+html.t-navy .listViewEntries:hover,
+html.t-navy .listViewEntries:hover td { background-color: var(--navy-surface-3) !important; color: #fff; }
+html.t-navy .table-active, html.t-navy .table-active > td, html.t-navy .table-active > th { background-color: var(--navy-surface-3) !important; }
+html.t-navy .listViewEntries td,
+html.t-navy .listViewEntriesDiv { background-color: transparent; }
+
+/* ---------- Widok listy (także listy powiązane i podgląd listy) ---------- */
+html.t-navy .listViewEntriesTable,
+html.t-navy .listViewContentDiv,
+html.t-navy .listViewEntriesDiv,
+html.t-navy .listViewPageDiv,
+html.t-navy .c-list-preview__content,
+html.t-navy #recordsList,
+html.t-navy .relatedContents,
+html.t-navy .relatedContainer { background-color: var(--navy-surface) !important; color: var(--navy-text); }
+html.t-navy .listViewEntries,
+html.t-navy tr.listViewEntries,
+html.t-navy .listViewEntries > td,
+html.t-navy .listViewEntriesTable tbody tr,
+html.t-navy .listViewEntriesTable tbody td { background-color: var(--navy-surface) !important; color: var(--navy-text); border-color: var(--navy-border) !important; }
+html.t-navy .listViewEntriesTable.table-striped tbody tr:nth-of-type(odd) > td,
+html.t-navy .listViewEntriesTable tbody tr:nth-of-type(even) > td { background-color: #17294a !important; }
+html.t-navy .listViewEntries:hover,
+html.t-navy .listViewEntries:hover > td,
+html.t-navy .listViewEntriesTable tbody tr:hover > td { background-color: var(--navy-surface-3) !important; color: #fff; }
+html.t-navy .listViewEntries.selected > td,
+html.t-navy .listViewEntries.active > td,
+html.t-navy .listViewEntries .entryCheckBox:checked { background-color: #1f3d66 !important; }
+html.t-navy .listViewEntriesTable thead,
+html.t-navy .listViewEntriesTable thead tr,
+html.t-navy .listViewEntriesTable thead th,
+html.t-navy .listViewEntriesTable thead td,
+html.t-navy .floatThead-container,
+html.t-navy .floatThead-container table,
+html.t-navy .floatThead-container th,
+html.t-navy .floatThead-container td { background-color: var(--navy-surface-2) !important; color: var(--navy-muted) !important; border-color: var(--navy-border) !important; }
+html.t-navy .listViewHeaders a,
+html.t-navy .listViewHeaders .c-modernTable__thElement,
+html.t-navy .c-modernTable__thElement { color: var(--navy-text) !important; }
+html.t-navy .c-modernTable__sectionSearch,
+html.t-navy .c-modernTable__sectionSearch td,
+html.t-navy .listViewSearchTd,
+html.t-navy .listSearchContributor { background-color: var(--navy-surface-2) !important; border-color: var(--navy-border) !important; }
+html.t-navy .listViewSummation,
+html.t-navy .listViewSummation td,
+html.t-navy .js-fixed-thead tfoot td { background-color: var(--navy-surface-2) !important; color: var(--navy-text) !important; border-color: var(--navy-border) !important; }
+html.t-navy .listViewEntryValue a,
+html.t-navy .listViewEntries a:not(.btn) { color: var(--navy-link) !important; }
+html.t-navy .listViewEntries .actions,
+html.t-navy .listViewEntries .actionImages { background: transparent !important; }
+html.t-navy .listViewTopMenuDiv,
+html.t-navy .listViewActionsDiv,
+html.t-navy .c-list__buttons,
+html.t-navy .c-list__right-container { background: transparent; color: var(--navy-text); }
+html.t-navy .listViewEntries .picklistValue,
+html.t-navy .c-modernTable .picklistValue { color: inherit; }
+html.t-navy .backgroundWhiteSmoke,
+html.t-navy .u-bg-default,
+html.t-navy .bg-color-grey-50,
+html.t-navy .bg-color-grey-100,
+html.t-navy .commonActionsContainer .actionsContainer,
+html.t-navy .summaryWidgetContainer .widget_header,
+html.t-navy .summaryWidgetContainer .widgetHeader,
+html.t-navy .dashboardWidget .filterContainer,
+html.t-navy .c-panel--white .c-panel__header,
+html.t-navy .listViewInventoryEntries table tbody tr:nth-of-type(even),
+html.t-navy .dashboardWidgetContent .rowAction:nth-of-type(even),
+html.t-navy .commentContainer .commentDetails,
+html.t-navy .tribute-container ul,
+html.t-navy .img-thumbnail { background-color: var(--navy-surface-2) !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .u-text-ellipsis--bg-white:hover { background-color: var(--navy-surface-3) !important; }
+html.t-navy .ui-autocomplete,
+html.t-navy .ui-menu { background: var(--navy-surface) !important; border-color: var(--navy-border-strong) !important; color: var(--navy-text); }
+html.t-navy .ui-menu .ui-menu-item-wrapper.ui-state-active { background: var(--navy-accent) !important; border-color: var(--navy-accent) !important; color: #fff; }
+
+/* ---------- Białe tła wpisane w szablonach (style="…") ---------- */
+html.t-navy [style*='background: white'],
+html.t-navy [style*='background:white'],
+html.t-navy [style*='background-color: white'],
+html.t-navy [style*='background: #fff;'],
+html.t-navy [style*='background:#fff;'],
+html.t-navy [style*='background-color: #fff;'],
+html.t-navy [style*='background-color:#fff;'],
+html.t-navy [style*='background: #ffffff'],
+html.t-navy [style*='background-color: #ffffff'],
+html.t-navy [style*='background-color:#f6f7f9'],
+html.t-navy [style*='background: #f2f4f7'] { background: var(--navy-surface) !important; }
+html.t-navy [style*='background-color:#f5f9ff'] { background: #172f55 !important; }
+
+/* ---------- Ustawienia: edytor układu (pola i bloki), edytory list i szybkiego tworzenia ---------- */
+html.t-navy .border1px,
+html.t-navy .editFieldsTable,
+html.t-navy .layoutContent #moduleBlocks .editFieldsTable { background: var(--navy-surface) !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .layoutContent #moduleBlocks .editFieldsTable .layoutBlockHeader,
+html.t-navy .layoutContent .editFieldsTable .layoutBlockHeader,
+html.t-navy .layoutBlockHeader,
+html.t-navy .inventoryBlock .layoutBlockHeader { background: var(--navy-surface-2) !important; background-image: none !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .blockFieldsList .editFields,
+html.t-navy .inventoryBlock .editFields,
+html.t-navy .editFields { background: var(--navy-surface-2) !important; border-color: var(--navy-border-strong) !important; color: var(--navy-text); }
+html.t-navy .blockFieldsList .editFields:hover,
+html.t-navy .editFields:hover { background: var(--navy-surface-3) !important; }
+html.t-navy .editFields .fieldLabel,
+html.t-navy .editFields .fieldLabel label,
+html.t-navy .layoutContent #moduleBlocks .editFieldsTable .fieldLabel { color: var(--navy-text) !important; }
+html.t-navy .ui-sortable-placeholder,
+html.t-navy .ui-sortable-helper { background: #1f3d66 !important; border-color: #5b95ea !important; }
+html.t-navy .customViewList .ui-sortable-helper,
+html.t-navy .SearchFieldsEdit .ui-sortable-helper { background-color: #1f3d66 !important; }
+html.t-navy .u-bg-gray { background-color: var(--navy-surface-3) !important; }
+html.t-navy .u-bg-white-darken:hover,
+html.t-navy .u-bg-light-darken:hover { background-color: var(--navy-surface-3) !important; }
+html.t-navy .layoutContent .relatedTabModulesList,
+html.t-navy #modulePickListValuesContainer .layoutContent .pickListValue { background: var(--navy-surface-2); border-color: var(--navy-border); color: var(--navy-text); }
+html.t-navy .themeTableColor,
+html.t-navy .widget_header { background: transparent; color: var(--navy-text); }
+
+/* ---------- Ustawienia: widgety podglądu rekordu (Settings > Widgets) i inne arkusze modułów ---------- */
+html.t-navy .blocks-content { background: var(--navy-surface) !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .blocks-content .blockSortable > .border1px,
+html.t-navy .blocksSortable .border1px { background: var(--navy-surface-2) !important; border-color: var(--navy-border-strong) !important; border-radius: 6px; color: var(--navy-text); }
+html.t-navy .blocksSortable .border1px:hover { background: var(--navy-surface-3) !important; }
+html.t-navy .state-highlight { background-color: #1f3d66 !important; border-color: #5b95ea !important; }
+html.t-navy .responsive-table tr { background: var(--navy-surface) !important; }
+html.t-navy .fieldContainer input { background-color: var(--navy-surface-2); color: var(--navy-text); }
+
+/* ---------- Formularze ---------- */
+html.t-navy .form-control,
+html.t-navy .custom-select,
+html.t-navy textarea,
+html.t-navy select,
+html.t-navy input[type='text'],
+html.t-navy input[type='search'],
+html.t-navy input[type='email'],
+html.t-navy input[type='number'],
+html.t-navy input[type='password'],
+html.t-navy .select2-container--default .select2-selection,
+html.t-navy .select2-container--bootstrap .select2-selection,
+html.t-navy .select2-search__field {
+	background-color: var(--navy-surface-2) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text) !important;
+}
+html.t-navy .form-control:focus,
+html.t-navy .select2-container--focus .select2-selection,
+html.t-navy .select2-container--open .select2-selection {
+	border-color: #5b95ea !important;
+	box-shadow: 0 0 0 3px rgba(91, 149, 234, 0.25) !important;
+}
+html.t-navy .form-control:disabled,
+html.t-navy .form-control[readonly] { background-color: #17273f !important; color: var(--navy-muted) !important; }
+html.t-navy .form-control::placeholder,
+html.t-navy textarea::placeholder { color: #7488a6 !important; }
+html.t-navy .input-group-text {
+	background-color: var(--navy-surface-3);
+	border-color: var(--navy-border-strong);
+	color: var(--navy-text);
+}
+html.t-navy .select2-container .select2-selection__rendered,
+html.t-navy .select2-container .select2-selection__placeholder { color: var(--navy-text) !important; }
+html.t-navy .select2-container--default .select2-selection--multiple .select2-selection__choice {
+	background: var(--navy-surface-3) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text) !important;
+}
+html.t-navy .select2-dropdown {
+	background-color: var(--navy-surface) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text);
+}
+html.t-navy .select2-results__option { color: var(--navy-text); }
+html.t-navy .select2-results__option[aria-selected='true'] { background-color: var(--navy-surface-3) !important; }
+html.t-navy .select2-results__option--highlighted,
+html.t-navy .select2-results__option--highlighted[aria-selected] { background-color: var(--navy-accent) !important; color: #fff !important; }
+html.t-navy input[type='checkbox'],
+html.t-navy input[type='radio'] { background-color: var(--navy-surface-2); border-color: #4a6690; }
+html.t-navy input[type='checkbox']:checked { background-color: var(--navy-accent); border-color: var(--navy-accent); }
+html.t-navy input[type='radio']:checked { border-color: var(--navy-accent); }
+html.t-navy input[type='radio']:checked:before { background-color: var(--navy-accent); }
+html.t-navy .custom-control-label::before { background-color: var(--navy-surface-2); border-color: #4a6690; }
+
+/* ---------- Przyciski ---------- */
+html.t-navy .btn-primary {
+	background-color: var(--navy-accent) !important;
+	border-color: var(--navy-accent) !important;
+	color: #fff !important;
+}
+html.t-navy .btn-primary:hover,
+html.t-navy .btn-primary:focus { background-color: var(--navy-accent-hover) !important; border-color: var(--navy-accent-hover) !important; }
+html.t-navy .btn-light,
+html.t-navy .btn-default,
+html.t-navy .btn-outline-secondary,
+html.t-navy .btn-outline-dark,
+html.t-navy .btn-secondary {
+	background-color: var(--navy-surface-2) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text) !important;
+}
+html.t-navy .btn-light:hover,
+html.t-navy .btn-default:hover,
+html.t-navy .btn-outline-secondary:hover,
+html.t-navy .btn-outline-dark:hover,
+html.t-navy .btn-secondary:hover,
+html.t-navy .btn-light.active,
+html.t-navy .btn-light:not(:disabled):not(.disabled):active { background-color: var(--navy-surface-3) !important; color: #fff !important; }
+html.t-navy .btn-outline-primary { color: #8ab8ff !important; border-color: #4d86dc !important; background: transparent; }
+html.t-navy .btn-outline-primary:hover { background: var(--navy-accent) !important; color: #fff !important; }
+html.t-navy .btn-link { color: var(--navy-link); }
+html.t-navy .close { color: var(--navy-text); text-shadow: none; opacity: 0.8; }
+
+/* ---------- Menu rozwijane, okna, dymki ---------- */
+html.t-navy .dropdown-menu {
+	background-color: var(--navy-surface) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text);
+	box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+}
+html.t-navy .dropdown-item,
+html.t-navy .related .dropdown-menu .nav-link { color: var(--navy-text) !important; }
+html.t-navy .dropdown-item:hover,
+html.t-navy .dropdown-item:focus,
+html.t-navy .related .dropdown-menu .nav-link:hover { background-color: var(--navy-surface-3) !important; color: #fff !important; }
+html.t-navy .dropdown-item.active,
+html.t-navy .dropdown-item:active { background-color: var(--navy-accent) !important; color: #fff !important; }
+html.t-navy .dropdown-divider { border-top-color: var(--navy-border); }
+html.t-navy .dropdown-header { color: var(--navy-muted); }
+html.t-navy .modal-content {
+	background-color: var(--navy-surface) !important;
+	border-color: var(--navy-border-strong) !important;
+	color: var(--navy-text);
+}
+html.t-navy .modal-header,
+html.t-navy .modal-footer { background-color: var(--navy-surface-2) !important; border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .modal-header .modal-title { color: var(--navy-text); }
+html.t-navy .modal-backdrop.show { opacity: 0.65; }
+html.t-navy .popover { background-color: var(--navy-surface-2); border-color: var(--navy-border-strong); }
+html.t-navy .popover-body { color: var(--navy-text); }
+html.t-navy .popover-header { background-color: var(--navy-surface-3); border-color: var(--navy-border); color: #fff; }
+html.t-navy .bs-popover-bottom > .arrow::after, html.t-navy .bs-popover-auto[x-placement^='bottom'] > .arrow::after { border-bottom-color: var(--navy-surface-2); }
+html.t-navy .bs-popover-top > .arrow::after, html.t-navy .bs-popover-auto[x-placement^='top'] > .arrow::after { border-top-color: var(--navy-surface-2); }
+html.t-navy .bs-popover-left > .arrow::after, html.t-navy .bs-popover-auto[x-placement^='left'] > .arrow::after { border-left-color: var(--navy-surface-2); }
+html.t-navy .bs-popover-right > .arrow::after, html.t-navy .bs-popover-auto[x-placement^='right'] > .arrow::after { border-right-color: var(--navy-surface-2); }
+
+/* ---------- Drobne komponenty ---------- */
+html.t-navy .badge-light,
+html.t-navy .badge-secondary { background-color: var(--navy-surface-3); color: var(--navy-text); }
+html.t-navy .page-link { background-color: var(--navy-surface); border-color: var(--navy-border); color: var(--navy-text); }
+html.t-navy .page-link:hover { background-color: var(--navy-surface-3); color: #fff; }
+html.t-navy .page-item.active .page-link { background-color: var(--navy-accent); border-color: var(--navy-accent); color: #fff; }
+html.t-navy .page-item.disabled .page-link { background-color: var(--navy-surface); color: #5e7395; }
+html.t-navy .progress { background-color: var(--navy-surface-3); }
+html.t-navy .alert-info { background-color: #172f55; border-color: #24467a; color: #b8d4ff; }
+html.t-navy .alert-warning { background-color: #3d2e12; border-color: #5f4718; color: #f8d48e; }
+html.t-navy .alert-danger { background-color: #45202a; border-color: #6b2c39; color: #ffb3bc; }
+html.t-navy .alert-success { background-color: #12372a; border-color: #1d5a42; color: #a6efc4; }
+html.t-navy .alert-light, html.t-navy .alert-secondary { background-color: var(--navy-surface-2); border-color: var(--navy-border); color: var(--navy-text); }
+html.t-navy .noty_bar, html.t-navy .ui-pnotify-container { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+html.t-navy .ps__thumb-y, html.t-navy .ps__thumb-x { background-color: #4a6690 !important; }
+html.t-navy .cke_chrome, html.t-navy .cke_top, html.t-navy .cke_bottom { background: var(--navy-surface-2) !important; border-color: var(--navy-border) !important; }
+html.t-navy .fc-unthemed td, html.t-navy .fc-unthemed th, html.t-navy .fc-unthemed thead, html.t-navy .fc-unthemed .fc-divider { border-color: var(--navy-border) !important; }
+html.t-navy .fc-unthemed td.fc-today { background: #1d3557 !important; }
+html.t-navy .commentsBody .commentDetails, html.t-navy .c-comment, html.t-navy .c-completions { background-color: var(--navy-surface-2) !important; color: var(--navy-text); }
+html.t-navy .c-completions__item { color: var(--navy-text); }
+html.t-navy img.c-user-avatar-small { box-shadow: 0 0 0 1px var(--navy-border); }
+
+/* ---------- Własne komponenty: pulpity (skórka twilight) ---------- */
+html.t-navy .c-demo-kpi,
+html.t-navy .c-kpi,
+html.t-navy .c-empty-state,
+html.t-navy .c-enq__item,
+html.t-navy .c-kanban,
+html.t-navy .c-list,
+html.t-navy .c-an { background-color: transparent; color: var(--navy-text); border-color: var(--navy-border); }
+html.t-navy .c-demo-kpi { background-color: var(--navy-surface-2) !important; }
+html.t-navy .c-demo-table thead th { background: var(--navy-surface-2) !important; color: var(--navy-muted) !important; border-color: var(--navy-border) !important; }
+html.t-navy .c-demo-table tbody td { border-color: var(--navy-border) !important; color: var(--navy-text); }
+html.t-navy .c-demo-table tbody tr:hover td,
+html.t-navy .c-enq__item:hover { background: var(--navy-surface-3) !important; }
+html.t-navy .c-demo-table__name, html.t-navy .c-enq__title { color: var(--navy-text) !important; }
+html.t-navy .c-demo-pill--success { background: #12372a; color: #7ee2a8; }
+html.t-navy .c-demo-pill--info { background: #172f55; color: #8ab8ff; }
+html.t-navy .c-demo-pill--warning { background: #3d2e12; color: #f5c46b; }
+html.t-navy .c-demo-pill--danger { background: #45202a; color: #ff9aa5; }
+html.t-navy .c-demo-pill--neutral { background: #233a5c; color: #c9d5e6; }
+html.t-navy .c-dsync__changes { background: #3d2e12; border-color: #5f4718; color: #f8d48e; }
+html.t-navy .c-dsync__table th { background: var(--navy-surface-2); }
+html.t-navy [class*='c-kanban'] [class*='__col'],
+html.t-navy [class*='c-kanban'] [class*='__card'] { background-color: var(--navy-surface-2); border-color: var(--navy-border); color: var(--navy-text); }
+
+/* ---------- Własne komponenty: zakładka „Proces” zapytania ofertowego ---------- */
+html.t-navy .c-sqe-process {
+	--sqe-border: var(--navy-border);
+	--sqe-muted: var(--navy-muted);
+	--sqe-text: var(--navy-text);
+	--sqe-soft: var(--navy-surface-2);
+	color: var(--navy-text);
+}
+html.t-navy .c-sqe-process a:not(.btn) { color: var(--navy-link); }
+html.t-navy .c-sqe-card,
+html.t-navy .c-sqe-check,
+html.t-navy .c-sqe-doc,
+html.t-navy .c-sqe-step__dot,
+html.t-navy .c-sqe-step__badge { background-color: var(--navy-surface) !important; color: var(--navy-text); }
+html.t-navy .c-sqe-step.is-done .c-sqe-step__dot { background: #12a150 !important; }
+html.t-navy .c-sqe-step.is-active .c-sqe-step__dot { background: var(--sqe-step-color) !important; }
+html.t-navy .c-sqe-step.is-stopped .c-sqe-step__dot { background: #d92d20 !important; }
+html.t-navy .c-sqe-step.is-viewed .c-sqe-step__btn { background: var(--navy-surface-2); }
+html.t-navy .c-sqe-step::before,
+html.t-navy .c-sqe-progress__bar,
+html.t-navy .c-sqe-chain__item::before { background: var(--navy-surface-3); }
+html.t-navy .c-sqe-check + .c-sqe-check,
+html.t-navy .c-sqe-unassigned li + li,
+html.t-navy .c-sqe-similar__item + .c-sqe-similar__item { border-color: var(--navy-border) !important; }
+html.t-navy .c-sqe-check__label,
+html.t-navy .c-sqe-check.is-done .c-sqe-check__label,
+html.t-navy .c-sqe-doc__title { color: var(--navy-text) !important; }
+html.t-navy .c-sqe-check__tag--auto,
+html.t-navy .c-sqe-chain__status,
+html.t-navy .c-sqe-similar__tag { background: var(--navy-surface-3); color: var(--navy-muted); }
+html.t-navy .c-sqe-check__tag--required { background: #45202a; color: #ff9aa5; }
+html.t-navy .c-sqe-task:not(.is-disabled):hover { background: var(--navy-surface-2); }
+html.t-navy .c-sqe-hint { background: #172f55; border-color: #24467a; color: #b8d4ff; }
+html.t-navy .c-sqe-pdf { background: #2a1d2a; border-color: #5c2a35; }
+html.t-navy .c-sqe-pdf__icon { background: #45202a; }
+html.t-navy .c-sqe-drop { background: var(--navy-surface-2); border-color: #3d5a86; }
+html.t-navy .c-sqe-drop:hover, html.t-navy .c-sqe-drop.is-over { background: #1d3557; border-color: #5b95ea; }
+html.t-navy .c-sqe-doc__icon, html.t-navy .c-sqe-similar__score { background: #172f55; color: #8ab8ff; }
+html.t-navy .c-sqe-avatar { background: #233a5c; color: #c9d5e6; }
+html.t-navy .c-sqe-note__bubble { background: var(--navy-surface-2); border-color: var(--navy-border); }
+html.t-navy .c-sqe-actions { background: var(--navy-surface-2); border-color: var(--navy-border); }
+html.t-navy .c-sqe-info, html.t-navy .c-sqe-section__title { color: var(--navy-muted); }
+html.t-navy .c-sqe-stat { background: var(--navy-surface-2); border-color: var(--navy-border); }
+html.t-navy .c-sqe-stat--warning { background: #3d2e12; border-color: #5f4718; }
+html.t-navy .c-sqe-stat--danger { background: #45202a; border-color: #6b2c39; }
+html.t-navy .c-sqe-banner--cancelled { background: #45202a; border-color: #6b2c39; color: #ffb3bc; }
+html.t-navy .c-sqe-banner--completed { background: #12372a; border-color: #1d5a42; color: #a6efc4; }
+html.t-navy .c-sqe-chain__item.has-records .c-sqe-chain__dot { background: #12372a; }
+html.t-navy .c-sqe-chain__dot { background: var(--navy-surface-3); }
+html.t-navy .c-sqe-iconbtn:hover { background: var(--navy-surface-3); color: #fff; }
+
+/* ---------- Przełącznik motywu ---------- */
+.c-theme-toggle .fa-sun { display: none; }
+html.t-navy .c-theme-toggle .fa-sun { display: inline-block; color: #fec84b; }
+html.t-navy .c-theme-toggle .fa-moon { display: none; }
+.c-theme-toggle .fa-moon { color: #01374d; }
+html.t-navy-animating,
+html.t-navy-animating *,
+html.t-navy-animating *::before,
+html.t-navy-animating *::after { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important; }
