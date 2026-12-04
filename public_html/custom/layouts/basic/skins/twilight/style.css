@@ -1,0 +1,450 @@
+/* Nadpisanie skórki "twilight": najpierw oryginalny styl skórki,
+ * potem własne poprawki (nowocześniejszy wygląd).
+ * Kolorystyka pozostaje domyślna YetiForce (granat #01374d). */
+@import url('../../../../../layouts/basic/skins/twilight/style.min.css');
+
+/* =====================================================================
+ * Nowoczesny wygląd: kształty, cienie, przyciski, menu, tabele.
+ * Kolor główny (granat YetiForce) zostaje dla akcji głównych i stanu
+ * aktywnego; reszta interfejsu jest neutralna (biel, chłodne szarości).
+ * ===================================================================== */
+:root {
+	--ui-accent: var(--colorPrimary);
+	--ui-accent-tint: #e5eef2; /* tło aktywnego elementu, tekst granatowy */
+	--ui-border: #e4e7ec;     /* obramowania kart, tabel, menu */
+	--ui-border-strong: #d0d5dd; /* obramowania przycisków i pól */
+	--ui-ink: #1d2433;        /* tekst podstawowy */
+	--ui-muted: #5b6474;      /* nagłówki tabel, opisy (6:1 na bieli) */
+	--ui-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.07);
+	--ui-shadow-md: 0 12px 28px -8px rgba(16, 24, 40, 0.18), 0 2px 6px rgba(16, 24, 40, 0.06);
+	--ui-radius-card: 12px;
+	--ui-radius-control: 8px;
+	--radiusDefault: 10px;
+	--borderColor: var(--ui-border);
+}
+
+/* --- Obszar roboczy: wszędzie białe tło (także pulpit, domyślnie #f3f3f3) --- */
+.mainBody,
+.o-vtiger-index-container .mainBody {
+	background-color: #fff;
+}
+
+/* --- Nagłówek i menu boczne --- */
+.c-header {
+	box-shadow: 0 1px 0 var(--ui-border);
+}
+.c-header .c-header__btn {
+	border-radius: var(--ui-radius-control);
+	background: #fff;
+	border: 1px solid var(--ui-border);
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.c-header .c-header__btn:hover {
+	background: var(--ui-accent-tint);
+	border: 1px solid var(--ui-accent-tint);
+	color: var(--ui-accent);
+}
+.c-menu__container {
+	border-right: 1px solid var(--ui-border);
+}
+.c-menu__item a {
+	border-radius: var(--ui-radius-control);
+	margin: 1px 0;
+}
+/* Kolory menu po najechaniu i dla aktywnego modułu: domyślne YetiForce. */
+
+/* --- Przyciski --- */
+.btn {
+	border-radius: var(--ui-radius-control);
+	font-weight: 600;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary {
+	box-shadow: 0 1px 2px rgba(1, 55, 77, 0.25);
+}
+.btn-light {
+	background: #fff;
+	border: 1px solid var(--ui-border-strong);
+	color: var(--ui-ink);
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+.btn-light:hover {
+	background: var(--colorGray-100) !important;
+	border-color: var(--ui-border-strong);
+	color: var(--ui-ink) !important;
+}
+.btn-light.active {
+	background-color: var(--ui-accent-tint) !important;
+	border-color: var(--ui-accent-tint);
+	color: var(--ui-accent) !important;
+	font-weight: 600 !important;
+}
+.btn-light.dropdown-toggle:hover {
+	border-left-color: var(--ui-border-strong);
+	border-right-color: var(--ui-border-strong);
+}
+.btn:focus-visible {
+	box-shadow: 0 0 0 3px rgba(1, 55, 77, 0.3);
+}
+
+/* --- Pola formularzy --- */
+.form-control {
+	border-color: var(--ui-border-strong);
+}
+.form-control:hover:not(:focus):not(:disabled) {
+	border-color: #98a2b3;
+}
+
+/* --- Karty, panele, widżety --- */
+.card,
+.c-detail-widget,
+.c-panel {
+	border-color: var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	box-shadow: var(--ui-shadow-sm);
+}
+.card-header:first-child,
+.c-detail-widget__header:first-child,
+.c-panel__header:first-child {
+	border-radius: calc(var(--ui-radius-card) - 1px) calc(var(--ui-radius-card) - 1px) 0 0;
+}
+
+/* --- Okna modalne i listy rozwijane --- */
+.modal-content {
+	border: 0;
+	border-radius: 14px;
+	box-shadow: var(--ui-shadow-md);
+}
+.modal-header {
+	border-bottom-color: var(--ui-border);
+}
+.dropdown-menu {
+	border: 1px solid var(--ui-border);
+	border-radius: 10px;
+	box-shadow: var(--ui-shadow-md);
+	padding: 0.375rem;
+}
+.dropdown-item,
+.related .dropdown-menu .nav-link {
+	border-radius: 6px;
+}
+
+/* --- Tabele (widok listy, widżety) --- */
+.table thead th,
+.c-detail-widget__table thead th,
+.c-modernTable__th {
+	background: var(--colorGray-50);
+	color: var(--ui-muted);
+	font-weight: 600;
+}
+.c-modernTable__th.columnSorted {
+	background: var(--colorGray-100);
+	color: var(--ui-accent);
+}
+.table td,
+.c-detail-widget__table td {
+	border-top-color: var(--ui-border);
+}
+
+/* --- Odznaki --- */
+.badge {
+	border-radius: 999px;
+	padding: 0.3em 0.6em;
+	font-weight: 600;
+}
+
+/* =====================================================================
+ * Panel startowy: karty widgetów (dashboard jest zablokowany – bez kursora „przesuń”)
+ * ===================================================================== */
+.dashboardWidget {
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	box-shadow: var(--ui-shadow-sm);
+}
+.dashboardWidget .dashboardWidgetHeader {
+	background: #fff;
+	filter: none;
+	text-shadow: none;
+	border: 0;
+	color: var(--ui-ink);
+	cursor: default;
+	padding: 0.75rem 0.75rem 0.25rem;
+}
+.dashboardWidget .dashboardWidgetHeader .js-widget__header__title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--ui-ink);
+	padding: 0 !important;
+}
+.dashboardWidget .widgetHr {
+	border-top-color: var(--ui-border);
+}
+.dashboardWidget .dashboardWidgetHeader .btn-light {
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--ui-muted);
+}
+.dashboardWidget .dashboardWidgetHeader .btn-light:hover {
+	border-color: var(--ui-border);
+}
+
+/* --- Widgety przykładowe (custom/modules/Home/dashboards/Demo*.php) --- */
+.c-demo-min0 {
+	min-width: 0;
+}
+.c-demo-widget__subtitle {
+	font-size: 0.75rem;
+	color: var(--ui-muted);
+	margin-top: 0.125rem;
+}
+.dashboardWidget .dashboardWidgetContent .c-demo-chart,
+.dashboardWidget .dashboardWidgetContent .c-demo-table {
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+.c-demo-chart {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 0.25rem 0.5rem 0.25rem;
+}
+.c-demo-kpis {
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
+}
+.c-demo-kpi {
+	flex: 1 1 0;
+	min-width: 0;
+	background: var(--colorGray-50);
+	border: 1px solid var(--ui-border);
+	border-radius: 10px;
+	padding: 0.5rem 0.75rem;
+}
+.c-demo-kpi__label {
+	font-size: 0.75rem;
+	color: var(--ui-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.c-demo-kpi__value {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--ui-ink);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.6;
+}
+.c-demo-kpi__value small {
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--ui-muted);
+}
+.c-demo-chart .c-demo-chart__plot {
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto !important;
+}
+
+.c-demo-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.c-demo-table thead th {
+	position: sticky;
+	top: 0;
+	background: #fff;
+	color: var(--ui-muted);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid var(--ui-border);
+	z-index: 1;
+}
+.c-demo-table tbody td {
+	padding: 0.5rem 0.75rem;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--colorGray-100);
+}
+.c-demo-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+.c-demo-table tbody tr:hover td {
+	background: var(--colorGray-50);
+}
+.c-demo-table__name {
+	font-weight: 600;
+	color: var(--ui-ink);
+}
+.c-demo-table__sub {
+	font-size: 0.75rem;
+	color: var(--ui-muted);
+}
+.c-demo-table__value {
+	font-weight: 600;
+	color: var(--ui-ink);
+	font-variant-numeric: tabular-nums;
+}
+.c-demo-avatar {
+	flex: 0 0 2rem;
+	width: 2rem;
+	height: 2rem;
+	margin-right: 0.625rem;
+	border-radius: 50%;
+	background: #e5eef2;
+	color: var(--colorPrimary);
+	font-size: 0.75rem;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.c-demo-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+.c-demo-kpi__value .c-demo-pill {
+	font-size: 0.875rem;
+	vertical-align: middle;
+}
+.c-demo-pill--success { background: #e7f6ec; color: #0a6b35; }
+.c-demo-pill--info    { background: #e8f1fb; color: #1d5fa8; }
+.c-demo-pill--warning { background: #fdf1df; color: #8a4f06; }
+.c-demo-pill--danger  { background: #fdecea; color: #b42318; }
+.dashboardWidget .dashboardWidgetContent .c-demo-plot {
+	padding: 0.25rem 0.5rem;
+}
+.c-demo-widget__filters {
+	margin-top: 0.5rem;
+}
+.c-demo-widget__filters .select2-container {
+	width: 100% !important;
+}
+
+/* --- Pusty stan widgetów (np. lista rekordów z data.emptyText) --- */
+.c-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 100%;
+	padding: 1.5rem 1rem;
+	text-align: center;
+}
+.c-empty-state__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 50%;
+	background: #e5eef2;
+	color: var(--colorPrimary);
+	font-size: 1.75rem;
+}
+.c-empty-state__text {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--ui-ink);
+}
+
+/* --- Widget „Zapytania ofertowe” (custom/modules/Home/dashboards/QuoteEnquiries.php) --- */
+.dashboardWidget .dashboardWidgetContent .c-enq,
+.dashboardWidget .dashboardWidgetContent .c-empty-state {
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+.c-enq {
+	list-style: none;
+	margin: 0;
+	padding: 0 0.25rem;
+}
+.c-enq li + li {
+	border-top: 1px solid var(--colorGray-100);
+}
+.c-enq__item {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	padding: 0.5rem;
+	border-radius: 8px;
+	color: inherit;
+	transition: background-color 0.15s ease;
+}
+.c-enq__item:hover,
+.c-enq__item:focus-visible {
+	background: var(--colorGray-50);
+	text-decoration: none;
+	color: inherit;
+}
+.c-enq__main {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+}
+.c-enq__title {
+	font-weight: 600;
+	color: var(--ui-ink);
+}
+.c-enq__meta,
+.c-enq__date {
+	font-size: 0.75rem;
+	color: var(--ui-muted);
+}
+.c-enq__side {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.125rem;
+	margin-left: 0.75rem;
+	white-space: nowrap;
+}
+.c-enq__more {
+	display: block;
+	margin: 0.25rem 0.75rem 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--colorPrimary);
+}
+.c-demo-pill--neutral { background: #f2f4f7; color: #475467; }
+.c-empty-state__text {
+	max-width: 16rem;
+}
+
+/* ===== Okno „Konfiguracja pulpitów” (Home_DashboardSyncModal_View) ===== */
+.c-dsync__summary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .75rem; }
+.c-dsync__hint, .c-dsync__muted { color: var(--ui-muted); font-size: .8125rem; }
+.c-dsync__changes { margin: 0 0 1rem; padding: .625rem .875rem .625rem 1.75rem; background: #fffaeb; border: 1px solid #fedf89; border-radius: var(--ui-radius-control); font-size: .8125rem; }
+.c-dsync__table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-card); overflow: hidden; }
+.c-dsync__table th { background: #f8f9fb; color: var(--ui-muted); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: .5rem .875rem; border-bottom: 1px solid var(--ui-border); }
+.c-dsync__table td { padding: .625rem .875rem; vertical-align: top; border-bottom: 1px solid var(--ui-border); color: var(--ui-ink); }
+.c-dsync__table tbody tr:last-child td { border-bottom: 0; }
+.c-dsync__row--muted td { color: var(--ui-muted); }
+.c-dsync__role { white-space: nowrap; }
+.c-dsync__branch { color: var(--ui-border-strong); margin-right: .375rem; }
+.c-dsync__role-name, .c-dsync__layout, .c-dsync__widget-title { font-weight: 600; }
+.c-dsync__section { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ui-muted); margin: 1.25rem 0 .5rem; }
+.c-dsync__layout-card { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-card); padding: .75rem; margin-bottom: .75rem; }
+.c-dsync__layout-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; margin-bottom: .625rem; }
+.c-dsync__layout-icon { color: var(--ui-accent); }
+/* Podgląd siatki pulpitu: 12 kolumn, 1 jednostka wysokości = 22px */
+.c-dsync__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 22px; gap: 8px; padding: 8px; background: #f8f9fb; border-radius: var(--ui-radius-control); }
+.c-dsync__tile { display: flex; flex-direction: column; gap: .125rem; min-width: 0; overflow: hidden; padding: .5rem .625rem; background: #fff; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); box-shadow: var(--ui-shadow-sm); font-size: .8125rem; }
+.c-dsync__tile-head { display: flex; align-items: center; gap: .375rem; min-width: 0; }
+.c-dsync__tile-icon { color: var(--ui-accent); font-size: 1rem; flex: none; }
+.c-dsync__tile-title { font-weight: 600; color: var(--ui-ink); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-dsync__tile .c-dsync__chip { flex: none; }
+.c-dsync__tile-type { color: var(--ui-ink); }
+.c-dsync__tile-code { margin-top: auto; color: var(--ui-muted); font-family: var(--bs-font-monospace, monospace); font-size: .6875rem; }
+.c-dsync__chip { font-size: .6875rem; font-weight: 600; padding: 0 .375rem; border-radius: 4px; background: var(--ui-accent-tint); color: var(--ui-ink); }
