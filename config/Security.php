@@ -245,11 +245,11 @@ class Security
 	public static $proxyPassword = '';
 
 	/** @var bool Ask admin about visit purpose */
-	public static $askAdminAboutVisitPurpose = true;
+	public static $askAdminAboutVisitPurpose = false;
 
 	/** @var bool Ask admin about switch users purpose */
 	public static $askAdminAboutVisitSwitchUsers = true;
 
 	/** @var bool Ask super user about visit purpose, only for the settings part */
-	public static $askSuperUserAboutVisitPurpose = true;
+	public static $askSuperUserAboutVisitPurpose = false;
 }
