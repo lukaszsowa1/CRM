@@ -17,7 +17,7 @@
 		{else}
 			<div class="c-dsync__summary">
 				<span class="c-demo-pill c-demo-pill--{if $RESULT['changes']}warning{else}success{/if}">
-					{if $RESULT['changes']}Zmienione role: {$RESULT['changes']}{else}Wszystkie role zgodne z konfiguracją{/if}
+					{if $RESULT['changes']}Zmiany do zapisania: {$RESULT['changes']}{else}Wszystkie role zgodne z konfiguracją{/if}
 				</span>
 				<span class="c-dsync__hint">Źródło: custom/config/dashboards.php · role bez układu mają pusty pulpit</span>
 			</div>
@@ -72,6 +72,7 @@
 			<table class="c-dsync__table">
 				<thead>
 					<tr>
+						<th>Zakładka</th>
 						<th>Rola</th>
 						<th>Układ</th>
 						<th>Widgety</th>
@@ -81,6 +82,7 @@
 				<tbody>
 					{foreach from=$RESULT['roles'] item=ROLE}
 						<tr class="{if 'none' === $ROLE['status']}c-dsync__row--muted{/if}">
+							<td class="c-dsync__muted">{\App\Purifier::encodeHtml($ROLE['tab'])}</td>
 							<td class="c-dsync__role">
 								<span style="padding-left: {$ROLE['depth'] * 0.875}rem">
 									{if $ROLE['depth']}<span class="c-dsync__branch" aria-hidden="true">└</span>{/if}

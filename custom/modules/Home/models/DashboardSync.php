@@ -7,6 +7,10 @@
  * usuwa też jego kopie u użytkowników (klucz obcy ON DELETE CASCADE); YetiForce wstawia
  * nową wersję przy następnym wejściu użytkownika na pulpit. Można uruchamiać wielokrotnie.
  *
+ * Zakładki: zakładka główna (LBL_MAIN_PAGE) bierze przypisania z sekcji 'roles', kolejne zakładki
+ * z sekcji 'tabs' (nazwa => ['roles' => ...]); brakujące zakładki są zakładane (u_yf_dashboard_type).
+ * Zakładki usuniętej z pliku skrypt nie kasuje – usuwa się ją w Ustawienia → Widgety.
+ *
  * Używane przez: custom/bin/dashboard-sync.php (CLI) i Home_DashboardSync_Action (przycisk admina).
  */
 class Home_DashboardSync_Model
@@ -16,6 +20,9 @@ class Home_DashboardSync_Model
 
 	/** @var int u_yf_dashboard_type: LBL_MAIN_PAGE */
 	public const DASHBOARD_ID = 1;
+
+	/** @var string Nazwa zakładki głównej w raporcie. */
+	private const MAIN_TAB_LABEL = 'Pulpit główny';
 
 	/** @var string[] Kolumny porównywane przy wykrywaniu zmian. */
 	private const COMPARE_KEYS = ['linkid', 'filterid', 'title', 'data', 'size', 'limit', 'isdefault', 'owners', 'cache'];
@@ -69,7 +76,14 @@ class Home_DashboardSync_Model
 			];
 		}
 		$roles = $this->getRoles();
-		[$assignments, $default] = $this->getAssignments($config['roles'] ?? [], $layouts, $roles);
+		$tabs = [['name' => self::MAIN_TAB_LABEL, 'type' => null, 'roles' => $config['roles'] ?? []]];
+		foreach ($config['tabs'] ?? [] as $tabName => $tabConfig) {
+			$tabs[] = ['name' => $tabName, 'type' => $tabName, 'roles' => $tabConfig['roles'] ?? []];
+		}
+		foreach ($tabs as &$tab) {
+			[$tab['assignments'], $tab['default']] = $this->getAssignments($tab['roles'], $layouts, $roles);
+		}
+		unset($tab);
 		$tabId = \App\Module::getModuleId(self::DASHBOARD_MODULE);
 		$db = \App\Db::getInstance();
 
@@ -77,40 +91,9 @@ class Home_DashboardSync_Model
 		$transaction = $dryRun ? null : $db->beginTransaction();
 		try {
 			$this->registerWidgets($config['register'] ?? [], $tabId);
-			foreach ($roles as $roleId => $role) {
-				[$layout, $source] = $this->layoutForRole($roleId, $roles, $assignments, $default);
-				$desired = $widgets = [];
-				foreach ($layout ? $layouts[$layout] : [] as $spec) {
-					$desired[] = $this->templateRow($spec);
-					$widgets[] = $this->describeWidget($spec);
-				}
-				$blockIds = (new \App\Db\Query())->select(['id'])->from('vtiger_module_dashboard_blocks')
-					->where(['authorized' => $roleId, 'tabid' => $tabId, 'dashboard_id' => self::DASHBOARD_ID])
-					->orderBy(['id' => SORT_ASC])->column();
-				$current = $blockIds ? (new \App\Db\Query())->from('vtiger_module_dashboard')
-					->where(['blockid' => $blockIds])->orderBy(['id' => SORT_ASC])->all() : [];
-				$same = \count($blockIds) <= 1 && array_map([$this, 'normalize'], $current) == array_map([$this, 'normalize'], $desired);
-				$this->report[] = [
-					'roleId' => $roleId,
-					'roleName' => $role['rolename'],
-					'depth' => substr_count($role['parentrole'], '::'),
-					'layout' => $layout,
-					'source' => $source,
-					'status' => $same ? ($desired ? 'ok' : 'none') : ($desired ? 'update' : 'remove'),
-					'current' => \count($current),
-					'widgets' => $widgets,
-				];
-				if ($same) {
-					continue;
-				}
-				++$changes;
-				$label = "{$role['rolename']} ({$roleId})";
-				$this->lines[] = $desired
-					? "~ {$label}: układ '{$layout}' – " . \count($desired) . ' widget(y) (było ' . \count($current) . ')'
-					: "- {$label}: usuwam " . \count($current) . ' widget(y) i konfigurację roli';
-				if (!$dryRun) {
-					$this->applyRole($roleId, $tabId, $blockIds, $desired);
-				}
+			foreach ($tabs as $tab) {
+				$dashboardId = null === $tab['type'] ? self::DASHBOARD_ID : $this->dashboardTypeId($tab['type']);
+				$changes += $this->syncTab($tab, $dashboardId, $roles, $layouts, $tabId);
 			}
 			if ($transaction) {
 				$transaction->commit();
@@ -121,19 +104,100 @@ class Home_DashboardSync_Model
 			}
 			throw $e;
 		}
-		$summary = ($changes ? "Zmienione role: {$changes}" : 'Brak zmian – pulpity zgodne z konfiguracją.')
+		if (!$dryRun) {
+			\App\Cache::delete('WidgetsDashboard', 'AllTypes');
+		}
+		$summary = ($changes ? "Zmiany: {$changes}" : 'Brak zmian – pulpity zgodne z konfiguracją.')
 			. ($dryRun ? ' (podgląd, nic nie zapisano)' : '');
 		$layoutReport = [];
 		foreach ($layouts as $name => $specs) {
 			$layoutReport[$name] = [
 				'widgets' => array_map([$this, 'describeWidget'], $specs),
-				'roles' => array_values(array_map(fn ($r) => $r['roleName'], array_filter($this->report, fn ($r) => $r['layout'] === $name))),
+				'roles' => array_values(array_unique(array_map(fn ($r) => $r['roleName'] . ($r['tab'] === self::MAIN_TAB_LABEL ? '' : " ({$r['tab']})"), array_filter($this->report, fn ($r) => $r['layout'] === $name)))),
 			];
 		}
 		return [
 			'lines' => $this->lines, 'changes' => $changes, 'summary' => $summary, 'dryRun' => $dryRun,
-			'roles' => $this->report, 'layouts' => $layoutReport,
+			'roles' => $this->report, 'layouts' => $layoutReport, 'tabs' => array_column($tabs, 'name'),
 		];
+	}
+
+	/**
+	 * Id zakładki pulpitu (u_yf_dashboard_type) po nazwie; zakłada brakującą (w podglądzie zwraca 0).
+	 *
+	 * @param string $name
+	 *
+	 * @return int
+	 */
+	private function dashboardTypeId(string $name): int
+	{
+		$id = (new \App\Db\Query())->select(['dashboard_id'])->from('u_#__dashboard_type')->where(['name' => $name])->scalar();
+		if ($id) {
+			return (int) $id;
+		}
+		$this->lines[] = "+ zakładka pulpitu '{$name}'";
+		if ($this->dryRun) {
+			return 0;
+		}
+		$db = \App\Db::getInstance();
+		$db->createCommand()->insert('u_#__dashboard_type', ['name' => $name, 'system' => 0])->execute();
+		return (int) $db->getLastInsertID('u_#__dashboard_type_dashboard_id_seq');
+	}
+
+	/**
+	 * Synchronizacja jednej zakładki dla wszystkich ról.
+	 *
+	 * @param array $tab         ['name', 'assignments', 'default']
+	 * @param int   $dashboardId id zakładki (0 = jeszcze nie istnieje, tylko w podglądzie)
+	 * @param array $roles
+	 * @param array $layouts
+	 * @param int   $tabId       id modułu Home
+	 *
+	 * @return int liczba zmienionych ról
+	 */
+	private function syncTab(array $tab, int $dashboardId, array $roles, array $layouts, int $tabId): int
+	{
+		$changes = 0;
+		$dryRun = $this->dryRun;
+		$assignments = $tab['assignments'];
+		$default = $tab['default'];
+		foreach ($roles as $roleId => $role) {
+			[$layout, $source] = $this->layoutForRole($roleId, $roles, $assignments, $default);
+			$desired = $widgets = [];
+			foreach ($layout ? $layouts[$layout] : [] as $spec) {
+				$desired[] = $this->templateRow($spec);
+				$widgets[] = $this->describeWidget($spec);
+			}
+			$blockIds = (new \App\Db\Query())->select(['id'])->from('vtiger_module_dashboard_blocks')
+				->where(['authorized' => $roleId, 'tabid' => $tabId, 'dashboard_id' => $dashboardId])
+				->orderBy(['id' => SORT_ASC])->column();
+			$current = $blockIds ? (new \App\Db\Query())->from('vtiger_module_dashboard')
+				->where(['blockid' => $blockIds])->orderBy(['id' => SORT_ASC])->all() : [];
+			$same = \count($blockIds) <= 1 && array_map([$this, 'normalize'], $current) == array_map([$this, 'normalize'], $desired);
+			$this->report[] = [
+				'tab' => $tab['name'],
+				'roleId' => $roleId,
+				'roleName' => $role['rolename'],
+				'depth' => substr_count($role['parentrole'], '::'),
+				'layout' => $layout,
+				'source' => $source,
+				'status' => $same ? ($desired ? 'ok' : 'none') : ($desired ? 'update' : 'remove'),
+				'current' => \count($current),
+				'widgets' => $widgets,
+			];
+			if ($same) {
+				continue;
+			}
+			++$changes;
+			$label = "{$role['rolename']} ({$roleId})" . (self::MAIN_TAB_LABEL === $tab['name'] ? '' : " [{$tab['name']}]");
+			$this->lines[] = $desired
+				? "~ {$label}: układ '{$layout}' – " . \count($desired) . ' widget(y) (było ' . \count($current) . ')'
+				: "- {$label}: usuwam " . \count($current) . ' widget(y) i konfigurację roli';
+			if (!$dryRun) {
+				$this->applyRole($roleId, $tabId, $dashboardId, $blockIds, $desired);
+			}
+		}
+		return $changes;
 	}
 
 	/**
@@ -398,10 +462,11 @@ class Home_DashboardSync_Model
 	 *
 	 * @param string $roleId
 	 * @param int    $tabId
+	 * @param int    $dashboardId
 	 * @param int[]  $blockIds
 	 * @param array  $desired
 	 */
-	private function applyRole(string $roleId, int $tabId, array $blockIds, array $desired): void
+	private function applyRole(string $roleId, int $tabId, int $dashboardId, array $blockIds, array $desired): void
 	{
 		$db = \App\Db::getInstance();
 		if ($blockIds) {
@@ -416,7 +481,7 @@ class Home_DashboardSync_Model
 		}
 		if (!$keepBlockId) {
 			$db->createCommand()->insert('vtiger_module_dashboard_blocks', [
-				'authorized' => $roleId, 'tabid' => $tabId, 'dashboard_id' => self::DASHBOARD_ID,
+				'authorized' => $roleId, 'tabid' => $tabId, 'dashboard_id' => $dashboardId,
 			])->execute();
 			$keepBlockId = (int) $db->getLastInsertID('vtiger_module_dashboard_blocks_id_seq');
 		}
